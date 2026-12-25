@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aptitude Tips and Tricks</title>
+<meta name="claude:search" content="A scrollable landing page of aptitude tips and tricks for seven quant topics: Speed Maths, Simplification, Number System, HCF and LCM, Surds and Indices, Approximation and Linear Equations. Each topic has Remember cards with the key rules and live tracers where you type your own numbers and watch each step animate. Dark page with one colour per topic, like an interactive maths cheat sheet.">
+<meta name="description" content="Tips and tricks for Speed Maths, Simplification, Number System, HCF and LCM, Surds and Indices, Approximation and Linear Equations. Type your own numbers and watch every step trace itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060709;--bg2:#0a0c10;--panel:#0e1117;--panel2:#141821;--line:#222833;--line2:#2e3645;--ink:#f2f3f7;--mute:#98a1b4;--gold:#e7c26a;--L:66%;--S:82%;--ta:.14;--on:#08090b;--shadow:0 40px 90px -50px #000;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f5f3ed;--bg2:#eeebe3;--panel:#ffffff;--panel2:#faf8f3;--line:#e3ded2;--line2:#d3cbba;--ink:#14171e;--mute:#596173;--gold:#94701f;--L:37%;--S:74%;--ta:.11;--on:#ffffff;--shadow:0 30px 60px -40px rgba(60,45,10,.35);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ac{--ac:hsl(var(--h) var(--S) var(--L));--tint:hsl(var(--h) 85% 55% / var(--ta))}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.serif{font-family:"PT Serif",Georgia,serif}
+sup{font-size:.62em;vertical-align:.7em;line-height:0;margin-left:.04em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.66em;line-height:1.08;margin:0 .1em}
+.fr>span:first-child{border-bottom:.1em solid currentColor;padding:0 .2em .04em}
+.fr>span:last-child{padding-top:.04em}
+.ov{text-decoration:overline;text-decoration-thickness:.08em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-family:"PT Serif",serif;font-weight:700;font-size:1.15rem;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--gold)}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.pills::-webkit-scrollbar{display:none}
+.pills a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:600;font-size:.88rem;padding:6px 12px;border-radius:99px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.pills a:hover{color:var(--ink)}
+.pills a.on{color:var(--ink);border-color:var(--ac);background:var(--tint)}
+.theme{border:1px solid var(--line2);background:var(--panel);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.85rem;white-space:nowrap}
+
+/* hero */
+.hero{padding:84px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);padding:6px 12px;border-radius:99px}
+h1{font-family:"PT Serif",serif;font-weight:700;font-size:clamp(2.7rem,6.8vw,5.3rem);line-height:1.02;letter-spacing:-.02em;margin:22px 0 18px}
+h1 em{display:block;font-style:italic;font-weight:400;color:var(--mute);font-size:.62em;letter-spacing:-.01em;margin-top:8px}
+h1 .g{color:var(--gold)}
+.lede{font-size:1.12rem;color:var(--mute);max-width:560px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px}
+.cta .p{background:var(--gold);color:var(--on)}
+.cta .s{border:1px solid var(--line2);color:var(--ink)}
+.show{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 26px 22px;box-shadow:var(--shadow);min-height:300px;overflow:hidden}
+.show::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--ac);transition:background .6s}
+.show .lab2{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ac);transition:color .6s}
+.show .q{font-family:"PT Serif",serif;font-size:clamp(2rem,4.4vw,2.9rem);font-weight:700;margin:16px 0 14px;line-height:1.15}
+.show .w{color:var(--mute);font-weight:600;min-height:3em}
+.show .a{margin-top:16px;display:inline-block;font-size:1.7rem;font-weight:800;padding:6px 18px;border-radius:12px;background:var(--tint);border:1.5px solid var(--ac);transition:background .6s,border-color .6s}
+.show .fade{transition:opacity .45s,transform .45s}
+.show .fade.out{opacity:0;transform:translateY(8px)}
+.show .pg{display:flex;gap:6px;margin-top:22px}
+.show .pg i{width:18px;height:3px;border-radius:2px;background:var(--line2);transition:background .4s}
+.show .pg i.on{background:var(--ac)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin-top:56px}
+.tile{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;transition:transform .3s,border-color .3s}
+.tile:hover{transform:translateY(-4px);border-color:var(--ac)}
+.tile .n{font-family:"PT Serif",serif;font-size:1.6rem;font-weight:700;color:var(--ac)}
+.tile h3{margin:4px 0 6px;font-size:1.05rem;font-weight:800}
+.tile p{margin:0;color:var(--mute);font-size:.86rem;font-weight:600}
+.tile .sig{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);font-weight:700;font-size:.92rem}
+
+/* topic */
+.topic{padding:92px 0 40px;border-top:1px solid var(--line)}
+.th{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:end}
+.tnum{font-family:"PT Serif",serif;font-weight:700;font-size:clamp(3rem,8vw,5.5rem);line-height:.85;color:var(--ac)}
+.th h2{font-family:"PT Serif",serif;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.05;margin:0 0 6px;letter-spacing:-.015em}
+.th p{margin:0;color:var(--mute);font-size:1.05rem}
+.tmeta{text-align:right;color:var(--mute);font-size:.86rem;line-height:1.7;white-space:nowrap}
+.tmeta b{color:var(--ink);font-size:1.05rem}
+.sub{margin:46px 0 16px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sub span{text-transform:none;letter-spacing:0;color:var(--mute);font-weight:600;font-size:.92rem}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 15px;position:relative}
+.mc::before{content:"";position:absolute;left:18px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
+.mc h4{margin:6px 0 10px;font-size:.98rem;font-weight:800}
+.mf{margin:0 0 6px;font-weight:700;font-size:1.04rem;line-height:1.6}
+.mn{margin:8px 0 0;color:var(--mute);font-size:.88rem;font-weight:500}
+.mc.tb{grid-column:span 2}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.cells.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cells span{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-size:.9rem}
+.cells i{font-style:normal;color:var(--mute);font-weight:600}
+.cells b{font-weight:800}
+
+/* lab */
+.lab{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.tl{display:flex;flex-direction:column;gap:4px;position:sticky;top:78px}
+.ti{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:11px;border:1px solid transparent;background:none;color:var(--mute);font-weight:600;font-size:.93rem;transition:background .2s,color .2s,border-color .2s}
+.ti span{font-size:.72rem;font-weight:800;color:var(--ac);min-width:20px;opacity:.8}
+.ti:hover{color:var(--ink);background:var(--panel)}
+.ti.sel{color:var(--ink);background:var(--tint);border-color:var(--ac)}
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 24px 18px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--ac)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.tn{margin:0;font-family:"PT Serif",serif;font-size:1.55rem}
+.rule{margin:0;color:var(--mute);font-weight:600}
+.inp{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:16px}
+.inp label{display:flex;flex-direction:column;gap:4px;font-size:.74rem;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.inp input,.inp select{background:var(--panel2);border:1.5px solid var(--line2);border-radius:11px;padding:9px 12px;font-weight:700;font-size:1.05rem;max-width:100%;transition:border-color .2s}
+.inp input:focus,.inp select:focus{outline:none;border-color:var(--ac)}
+.go{background:var(--ac);color:var(--on);border:0;border-radius:99px;padding:11px 22px;font-weight:800}
+.b{background:var(--panel2);border:1px solid var(--line2);border-radius:99px;padding:9px 16px;font-weight:700;font-size:.9rem}
+.b:hover{border-color:var(--ac)}
+.exs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.exs>span{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.ch{border:1px solid var(--line2);background:none;border-radius:99px;padding:4px 11px;font-weight:700;font-size:.86rem;color:var(--mute)}
+.ch:hover{color:var(--ink);border-color:var(--ac)}
+.board{margin-top:16px;padding:30px 12px 20px;border-radius:16px;border:1px solid var(--line);background-color:var(--bg2);background-image:linear-gradient(color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px}
+.prob{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:68px}
+.tk{min-width:46px;height:62px;padding:0 12px;display:inline-grid;place-items:center;font-size:clamp(1.3rem,3.4vw,2.05rem);font-weight:800;border-radius:12px;border:1.5px solid var(--line2);background:var(--panel);white-space:nowrap;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s;animation:tin .45s both}
+.tk.op{border-color:transparent;background:none;color:var(--mute);min-width:18px;padding:0 2px}
+.tk.w{font-size:1rem;font-weight:700}
+.tk.pw{margin-left:-10px;align-self:flex-start;height:auto;color:var(--ink);font-size:clamp(1.3rem,3.4vw,2.05rem)}
+.tk.pw sup{font-size:.6em}
+.tk.on{border-color:var(--ac);background:var(--tint);transform:translateY(-8px)}
+.tk.op.on{color:var(--ac);background:none}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}}
+.slots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line2)}
+.sl{display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .3s;max-width:100%}
+.sl b{min-width:64px;min-height:56px;padding:6px 12px;display:grid;place-items:center;font-size:clamp(1.05rem,2.8vw,1.5rem);font-weight:800;border-radius:12px;border:1.5px dashed var(--line2);text-align:center;max-width:100%;overflow-wrap:anywhere}
+.sl i{font-style:normal;font-size:.75rem;font-weight:700;color:var(--mute);text-align:center;max-width:150px}
+.sl.full b{border-style:solid;border-color:var(--ac);background:var(--tint)}
+.sl.pop b{animation:pop .45s}
+.sl.on{transform:translateY(-5px)}
+@keyframes pop{50%{transform:scale(1.14)}}
+.cap{margin:16px 0 0;min-height:3.3em;padding:13px 16px;border-left:4px solid var(--ac);background:var(--tint);border-radius:4px 12px 12px 4px;font-size:1.06rem;font-weight:600;transition:opacity .2s}
+.cap.warn{border-left-color:hsl(2 80% 60%);background:hsl(2 80% 55% / .12)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.dots button{width:11px;height:11px;padding:0;border-radius:50%;border:0;background:var(--line2)}
+.dots button.d{background:var(--ac)}
+.dots button.c{box-shadow:0 0 0 3px var(--tint)}
+.fly{position:absolute;z-index:5;pointer-events:none;font-weight:800;font-size:1.45rem;background:var(--ac);color:var(--on);padding:4px 14px;border-radius:10px;white-space:nowrap}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.tk{animation:none}}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--mute);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:56px}}
+@media (max-width:899px){
+ .lab{grid-template-columns:1fr}
+ .tl{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+ .tl::-webkit-scrollbar{display:none}
+ .ti{white-space:nowrap;border-color:var(--line)}
+ .th{grid-template-columns:auto 1fr}.tmeta{display:none}
+ .mc.tb{grid-column:auto}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ .stage{padding:18px 14px 14px;border-radius:18px}
+ .tk{height:52px;min-width:38px;padding:0 8px}
+ .board{padding:24px 6px 16px}
+ .dots{margin-left:0;width:100%}
+ .theme{padding:6px 10px}
+ .brand span{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="#top"><b>Tips</b> &amp; Tricks<span> · Quant</span></a><div class="pills" id="pills"></div><button class="theme" id="theme" type="button">Light</button></div></nav>
+<header class="hero" id="top"><div class="wrap">
+ <div class="rv">
+  <span class="eyebrow">Quantitative Aptitude</span>
+  <h1><span class="g">Tips &amp; Tricks</span> <em>that trace themselves, step by step</em></h1>
+  <p class="lede">Seven topics. Every shortcut worth remembering, with a live tracer under each one: type your own numbers and watch the digits move into place.</p>
+  <div class="cta"><a class="p" href="#speed-maths">Start with Speed Maths</a><a class="s" href="#topics">See all topics</a></div>
+ </div>
+ <div class="show ac rv" id="show" aria-live="polite"><div class="fade" id="showIn"><div class="lab2"></div><div class="q"></div><div class="w"></div><div class="a"></div></div><div class="pg"></div></div>
+</div><div class="wrap"><div class="tiles" id="topics"></div></div></header>
+<main id="main"></main>
+<footer><div class="wrap"><span>Tips &amp; Tricks · Speed Maths, Simplification, Number System, HCF and LCM, Surds and Indices, Approximation, Linear Equations</span><span>Every step is worked out live from your numbers.</span></div></footer>
+<script>
+/*GEN-START*/
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const S=n=>(n<0?"−":"")+Math.abs(n);
+const rg=n=>[...Array(Math.max(0,n)).keys()];
+const dg=n=>[...String(n)].map(Number);
+const ds=n=>[...String(n)];
+const chars=s=>[...String(s).replace(/\s+/g,"")];
+const fail=m=>{throw new Error(m)};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pad=n=>String(n).padStart(2,"0");
+function I(v,l,lo,hi){const s=String(v??"").trim().replace(/[−–]/g,"-").replace(/[,\s]/g,"");if(!/^-?\d+$/.test(s))fail(l+" must be a whole number.");const n=Number(s);if(n<lo||n>hi)fail(l+" must be from "+S(lo)+" to "+S(hi)+".");return n}
+function Nm(v,l,lo,hi){const s=String(v??"").trim().replace(/[−–]/g,"-").replace(/,/g,"");if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s))fail(l+" must be a number.");const n=Number(s);if(n<lo||n>hi)fail(l+" must be from "+S(lo)+" to "+S(hi)+".");return n}
+function Ls(v,l,lo,hi,mn,mx){const a=String(v??"").replace(/[−–]/g,"-").split(/[\s,;]+/).filter(Boolean).map(x=>I(x,l,lo,hi));if(a.length<mn||a.length>mx)fail("Give "+mn+" to "+mx+" numbers, separated by commas.");return a}
+function Fl(v,mn,mx){const a=String(v??"").split(/[\s,;]+/).filter(Boolean).map(x=>{const m=x.match(/^(\d+)\/(\d+)$/);if(!m)fail("Write fractions like 2/3, 4/9, 8/15.");const n=+m[1],d=+m[2];if(!d||!n||n>9999||d>9999)fail("Use tops and bottoms from 1 to 9999.");return[n,d]});if(a.length<mn||a.length>mx)fail("Give "+mn+" to "+mx+" fractions, separated by commas.");return a}
+const Q=(n,d=1)=>{if(d===0)fail("That divides by zero.");if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return{n:n/g,d:d/g}};
+const qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),qs=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),qm=(a,b)=>Q(a.n*b.n,a.d*b.d),qd=(a,b)=>{if(b.n===0)fail("That divides by zero.");return Q(a.n*b.d,a.d*b.n)};
+const qt=q=>q.d===1?S(q.n):S(q.n)+"/"+q.d;
+const qtp=q=>(q.d>1||q.n<0)?"("+qt(q)+")":qt(q);
+const qmx=q=>{if(q.d===1||Math.abs(q.n)<q.d)return qt(q);const w=Math.floor(Math.abs(q.n)/q.d),r=Math.abs(q.n)%q.d;return(q.n<0?"−":"")+w+"_"+r+"/"+q.d};
+const trim=x=>{if(!isFinite(x))return"?";let s=(Math.round(x*1000)/1000).toString();return(s[0]=="-"?"−"+s.slice(1):s)};
+const dec=q=>trim(q.n/q.d);
+function pf(n){const r=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)r.push([p,e])}if(n>1)r.push([n,1]);return r}
+const pfs=f=>f.length?f.map(([p,e])=>e>1?p+"^"+e:""+p).join(" × "):"1";
+function lin(t){let s="";for(const[c,v]of t){if(!c)continue;const a=Math.abs(c),b=v?(a===1?v:a+v):""+a;s+=s?(c<0?" − ":" + ")+b:(c<0?"−":"")+b}return s||"0"}
+const sj=a=>a.map((x,i)=>i?(x<0?" − ":" + ")+Math.abs(x):S(x)).join("");
+function eqTok(sides){const tk=[],at={};sides.forEach((side,si)=>{if(si)tk.push("=");let first=true;side.forEach(([c,v,tag])=>{if(!c){at[tag]=[];return}const a=Math.abs(c),b=v?(a===1?v:a+v):""+a;if(first){at[tag]=[tk.length];tk.push((c<0?"−":"")+b)}else{at[tag]=[tk.length,tk.length+1];tk.push(c<0?"−":"+",b)}first=false});if(first)tk.push("0")});return{tk,at}}
+const isPow=(a,c)=>{let i=0;while(a>1&&a%c===0){a/=c;i++}return a===1?i:0};
+const rt=(k,x)=>(k===2?"√":k===3?"∛":k===4?"∜":({5:"⁵",6:"⁶",7:"⁷",8:"⁸",9:"⁹"}[k]||k)+"√")+x;
+const ord=k=>k===2?"square":k===3?"cube":k+"th";
+const decQ=s=>{const ng=s[0]==="-";s=s.replace("-","");const[i,f=""]=s.split(".");return Q((ng?-1:1)*Number((i||"0")+f),10**f.length)};
+function fr1(x){const ax=Math.abs(x);for(const s of[1000,500,100,50,10,5,1]){if(s>ax*1.02)continue;const y=Math.round(x/s)*s;if(y!==0&&Math.abs(y-x)<=ax*0.01)return y}return ax>=10?Math.round(x):Math.round(x*10)/10}
+
+/* ---------- BODMAS engine ---------- */
+function lex(src){const s=src.replace(/[×xX*]/g,"×").replace(/[÷\/:]/g,"÷").replace(/[−–]/g,"-");const out=[];let i=0;
+ const prevIsOpnd=()=>{const p=out[out.length-1];return p&&(p.t==="n"||p.t===")")};
+ while(i<s.length){const c=s[i];
+  if(c===" "){i++;continue}
+  if(/[0-9.]/.test(c)||(c==="-"&&!prevIsOpnd()&&/[0-9.]/.test(s[i+1]||""))){let j=i+1;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const str=s.slice(i,j);if(!/^-?(\d+\.?\d*|\.\d+)$/.test(str))fail("I can't read “"+str+"”.");if(prevIsOpnd())out.push({t:"op",v:"×"});out.push({t:"n",v:decQ(str),s:str.replace("-","−")});i=j;continue}
+  if(/^of/i.test(s.slice(i,i+2))){out.push({t:"op",v:"of"});i+=2;continue}
+  if("+-×÷".includes(c)){out.push({t:"op",v:c==="-"?"−":c});i++;continue}
+  if("([{".includes(c)){if(prevIsOpnd())out.push({t:"op",v:"×"});out.push({t:"(",ch:c});i++;continue}
+  if(")]}".includes(c)){out.push({t:")",ch:c});i++;continue}
+  fail("I can't read “"+c+"”. Use numbers, + − × ÷, of, and brackets.")}
+ return out}
+function chk(T){let p=0;const bad=()=>fail("Check the expression: something is missing or extra.");
+ const opnd=()=>{const o=T[p];if(!o)bad();if(o.t==="n"){p++;return}if(o.t==="("){p++;expr();if(!T[p]||T[p].t!==")")bad();p++;return}bad()};
+ const expr=()=>{opnd();while(p<T.length&&T[p].t==="op"){p++;opnd()}};expr();if(p!==T.length)bad()}
+function strip(T){let ch=true;while(ch){ch=false;for(let i=0;i+2<T.length;i++)if(T[i].t==="("&&T[i+1].t==="n"&&T[i+2].t===")"){T=[...T.slice(0,i),T[i+1],...T.slice(i+3)];ch=true;break}}return T}
+const show=(T,dm)=>T.map(o=>o.t==="n"?(o.s??(dm?dec(o.v):qt(o.v))):o.t==="op"?o.v:o.ch);
+function reduce(T){T=strip(T);const out=[];let g=0;
+ while(T.length>1){if(++g>40)fail("That is too long.");let lo=0,hi=T.length-1,inB=false;const fc=T.findIndex(o=>o.t===")");if(fc>=0){let op=fc;while(T[op].t!=="(")op--;lo=op+1;hi=fc-1;inB=true}
+  let k=-1,kind;const ops=[];for(let i=lo;i<=hi;i++)if(T[i].t==="op")ops.push(i);
+  k=ops.find(i=>T[i].v==="of")??-1;kind="of";if(k<0){k=ops.find(i=>T[i].v==="×"||T[i].v==="÷")??-1;kind="md"}if(k<0){k=ops[0];kind="as"}
+  const a=T[k-1].v,b=T[k+1].v,op=T[k].v,r=op==="+"?qa(a,b):op==="−"?qs(a,b):op==="÷"?qd(a,b):qm(a,b);
+  const N=strip([...T.slice(0,k-1),{t:"n",v:r},...T.slice(k+2)]);out.push({k,a,b,op,r,inB,kind,nOps:ops.length,before:T,after:N});T=N}
+ return{val:T[0].v,steps:out}}
+
+/* ---------- 01 SPEED MATHS ---------- */
+const SPEED={id:"speed-maths",n:"Speed Maths",h:42,tag:"Mental shortcuts for +, −, ×, ÷, squares and roots.",sig:"85² = 72 | 25",
+mem:[
+ {t:"× 5, × 25, × 50",f:["× 5 = × 10 ÷ 2","× 25 = × 100 ÷ 4","× 50 = × 100 ÷ 2"],n:"Multiplying by these is really halving or quartering."},
+ {t:"÷ 5, ÷ 25, ÷ 125",f:["÷ 5 = × 2 ÷ 10","÷ 25 = × 4 ÷ 100","÷ 125 = × 8 ÷ 1000"],n:"Turn the division into a multiplication, then move the point."},
+ {t:"× 11",f:["ab × 11 = a | a + b | b"],n:"Write the end digits, add each pair of neighbours in between, carry 1 when a sum passes 9."},
+ {t:"Criss-cross ×",f:["ab × cd → b×d | a×d + b×c | a×c"],n:"Vertical, cross, vertical. Work right to left with carries."},
+ {t:"Squares ending in 5",f:["(n5)² = n × (n + 1) | 25"],n:"85²: 8 × 9 = 72, attach 25 → 7225"},
+ {t:"Squares near 100",f:["n² = (n + d) | d²"],n:"d is the distance from 100 (minus if below). The right part always has 2 digits."},
+ {t:"Last digit of a square",f:["only 0, 1, 4, 5, 6, 9"],n:"A number ending in 2, 3, 7 or 8 is never a perfect square."},
+ {t:"Cube root endings",f:["2 ↔ 8 and 3 ↔ 7 swap","0, 1, 4, 5, 6, 9 stay"],n:"The last digit of a cube gives away the last digit of its root."},
+ {t:"÷ 9",f:["running digit totals = quotient","last total = left over"],n:"1232 ÷ 9: totals 1, 3, 6 | 8 → 136 r 8"},
+ {t:"Subtract smartly",f:["92 − 79 = 1 + 12 = 13"],n:"Jump from 79 up to the round 80, then on to 92."}],
+tables:[{t:"Squares 11 to 30",c:rg(20).map(i=>[(i+11)+"^2",""+(i+11)**2])},{t:"Cubes 1 to 15",c:rg(15).map(i=>[(i+1)+"^3",""+(i+1)**3])}],
+tricks:[
+{n:"× 11",rule:"Ends stay, neighbours add",inp:[{l:"Number",w:9}],ex:[["123"],["863"],["1456"],["639972"]],r:()=>[""+R(12,99999)],
+ g:v=>{const n=I(v[0],"Number",10,9999999),d=dg(n),k=d.length-1,sl=["first"];for(let i=1;i<=k;i++)sl.push("sum");sl.push("last","answer");
+ const st=[["Write the first digit "+d[0]+" on the far left",[0],[[0,""+d[0]]]],["Write the last digit "+d[k]+" on the far right",[k],[[k+1,""+d[k]]]]];let c=0;
+ for(let i=k-1;i>=0;i--){const s=d[i]+d[i+1]+c,cc=c;c=s>9?1:0;st.push(["Add the neighbours "+d[i]+" + "+d[i+1]+(cc?" + carry 1":"")+" = "+s+(s>9?". Write "+s%10+", carry 1 to the left":""),[i,i+1],[[i+1,""+s%10]]])}
+ if(c)st.push(["The carry joins the first digit: "+d[0]+" + 1 = "+(d[0]+1),[0,100],[[0,""+(d[0]+1)]]]);
+ st.push(["Read the row: "+n+" × 11 = "+n*11,rg(k+2).map(i=>100+i),[[k+2,""+n*11]]]);
+ return{q:n+" × 11",tk:[...ds(n),"×","1","1"],sl,st}}},
+{n:"× 5 and × 50",rule:"× 5 = × 10 ÷ 2 · × 50 = × 100 ÷ 2",inp:[{l:"Number",w:9},{l:"Multiply by",s:[["5","× 5"],["50","× 50"]]}],ex:[["248","5"],["73","5"],["486","50"],["63","50"]],r:()=>[""+R(11,99999),pick(["5","50"])],
+ g:v=>{const n=I(v[0],"Number",1,999999999999),m=+v[1],z=m===5?"0":"00",o=m===5?"5":"50",L=(""+n).length,tk=[...ds(n),"×",...ds(m)];
+ if(n%2===0){const h=n/2;return{q:n+" × "+m,tk,sl:["half","× "+(m*2),"answer"],st:[["× "+m+" is × "+(m*2)+" ÷ 2. "+n+" is even, so halve it: "+h,rg(L),[[0,""+h]]],["Now × "+(m*2)+": put "+z+" on the end",rg(String(m).length).map(i=>L+1+i),[[1,z]]],["Join: "+n+" × "+m+" = "+n*m,[100,101],[[2,""+n*m]]]]}}
+ const h=(n-1)/2;return{q:n+" × "+m,tk,sl:["take 1 off","half","attach "+o,"answer"],st:[[n+" is odd. Take 1 off: "+(n-1),[L-1],[[0,""+(n-1)]]],["Halve it: "+(n-1)+" ÷ 2 = "+h,[100],[[1,""+h]]],["An odd number × "+m+" always ends in "+o,rg(String(m).length).map(i=>L+1+i),[[2,o]]],["Join: "+n+" × "+m+" = "+n*m,[101,102],[[3,""+n*m]]]]}}},
+{n:"× 25",rule:"÷ 4, then the left over picks the ending",inp:[{l:"Number",w:9}],ex:[["364"],["353"],["454"],["755"]],r:()=>[""+R(11,99999)],
+ g:v=>{const n=I(v[0],"Number",1,99999999999),L=(""+n).length,q=Math.floor(n/4),r=n%4,e=["00","25","50","75"][r];
+ return{q:n+" × 25",tk:[...ds(n),"×","2","5"],sl:["÷ 4","left over","ending","answer"],st:[["× 25 is × 100 ÷ 4. Divide by 4: "+n+" ÷ 4 = "+q,rg(L),[[0,""+q]]],["What is left over: "+r,[100],[[1,""+r]]],["Left over "+r+" gives the ending "+e+"  (0 → 00, 1 → 25, 2 → 50, 3 → 75)",[101],[[2,e]]],["Join: "+n+" × 25 = "+n*25,[100,102],[[3,""+n*25]]]]}}},
+{n:"Criss-cross ×",rule:"Vertical, cross, vertical: one column at a time",inp:[{l:"First number",w:5},{l:"Second number",w:5}],ex:[["12","21"],["26","19"],["98","72"],["123","321"],["561","432"]],r:()=>Math.random()<.7?[""+R(11,99),""+R(11,99)]:[""+R(101,999),""+R(101,999)],
+ g:v=>{const a=I(v[0],"First number",10,999),b=I(v[1],"Second number",10,999),A=dg(a),B=dg(b),la=A.length,lb=B.length,K=la+lb-1,o=[];let c=0;
+ for(let k=0;k<K;k++){const ps=[],hs=[];let s=0;for(let i=0;i<la;i++){const j=k-i;if(j>=0&&j<lb){const x=A[la-1-i],y=B[lb-1-j];ps.push(x+"×"+y);s+=x*y;hs.push(la-1-i,la+lb-j)}}
+  const t=s+c,cc=c;c=Math.floor(t/10);const last=k===K-1;o.push([(k===0?"Units, straight down: ":last?"Last column: ":"Cross: ")+ps.join(" + ")+(cc?" + carry "+cc:"")+" = "+t+(last?". Write all of it: "+t:". Write "+t%10+(c?", carry "+c:"")),hs,last?""+t:""+t%10])}
+ const sl=rg(K).map(i=>{const k=K-1-i;return k===K-1?"front":["units","tens","hundreds","thousands"][k]});sl.push("answer");
+ const st=o.map(([t,h,w],k)=>[t,h,[[K-1-k,w]]]);st.push(["Read across: "+a+" × "+b+" = "+a*b,rg(K).map(i=>100+i),[[K,""+a*b]]]);
+ return{q:a+" × "+b,tk:[...ds(a),"×",...ds(b)],sl,st}}},
+{n:"Subtract via a round number",rule:"Jump up to a round number, then on to the top",inp:[{l:"Top number",w:6},{l:"Take away",w:6}],ex:[["92","79"],["734","569"],["67","88"],["278","188"]],r:()=>{const a=R(30,999),b=R(11,a-1);return Math.random()<.2?[""+b,""+a]:[""+a,""+b]},
+ g:v=>{const a=I(v[0],"Top number",1,99999),b=I(v[1],"Number taken away",1,99999);if(a===b)fail("Pick two different numbers.");
+ const s=Math.min(a,b),big=Math.max(a,b),ng=a<b,la=(""+a).length,lb=(""+b).length;let r=Math.ceil(s/100)*100;if(s<100||r>big)r=Math.ceil(s/10)*10;if(r>big)r=big;
+ const j1=r-s,j2=big-r,bI=rg(lb).map(i=>la+1+i),aI=rg(la),sI=ng?aI:bI,gI=ng?bI:aI;
+ return{q:a+" − "+b,tk:[...ds(a),"−",...ds(b)],sl:["up to "+r,"on to "+big,"answer"],st:[[j1?s+" up to the round number "+r+" is a jump of "+j1:s+" is already round, so the first jump is 0",sI,[[0,""+j1]]],[r+" on to "+big+" is a jump of "+j2,gI,[[1,""+j2]]],["Add the jumps: "+j1+" + "+j2+" = "+(j1+j2)+(ng?". The top number is the smaller one, so the answer is negative":""),[100,101],[[2,(ng?"−":"")+(j1+j2)]]]]}}},
+{n:"÷ 9",rule:"Running digit totals give the answer",inp:[{l:"Number",w:9}],ex:[["1232"],["2311"],["12031"],["987"]],r:()=>[""+R(100,99999)],
+ g:v=>{const n=I(v[0],"Number",10,99999999),D=dg(n),L=D.length,s=[];let t=0;D.forEach(x=>{t+=x;s.push(t)});let Q0=0;for(let i=0;i<L-1;i++)Q0=Q0*10+s[i];
+ const Rm=s[L-1],Q1=Q0+Math.floor(Rm/9),R1=Rm%9,ans=Q1+(R1?" r "+R1:""),sl=rg(L).map(i=>i<L-1?"total":"left over");sl.push("quotient","answer");
+ const st=D.map((x,i)=>[i?"Running total: "+s[i-1]+" + "+x+" = "+s[i]+(i===L-1?" ← this last total is the left over":""):"Bring down the first digit: "+x,i?[i,100+i-1]:[0],[[i,""+s[i]]]]);
+ st.push(["The totals before the last one form the quotient"+(s.slice(0,L-1).some(x=>x>9)?" (a total of 10 or more carries into the left)":"")+": "+Q0,rg(L-1).map(i=>100+i),[[L,""+Q0]]]);
+ st.push([Rm>=9?"Left over "+Rm+" is 9 or more, so it holds "+Math.floor(Rm/9)+" more nine"+(Rm>=18?"s":"")+". Quotient "+Q1+", left over "+R1:"So "+n+" ÷ 9 = "+Q0+(Rm?", left over "+Rm:" exactly"),[100+L-1,100+L],[[L+1,ans]]]);
+ return{q:n+" ÷ 9",tk:[...ds(n),"÷","9"],sl,st}}},
+{n:"÷ 5, 25, 50, 125",rule:"÷ 5 = × 2 ÷ 10 · ÷ 25 = × 4 ÷ 100 · ÷ 125 = × 8 ÷ 1000",inp:[{l:"Number",w:8},{l:"Divide by",s:[["5","÷ 5"],["25","÷ 25"],["50","÷ 50"],["125","÷ 125"]]}],ex:[["135","5"],["73","5"],["2175","25"],["1275","50"],["3375","125"]],r:()=>[""+R(10,9999),pick(["5","25","50","125"])],
+ g:v=>{const n=I(v[0],"Number",1,99999999),d=+v[1],f={5:[2,1],50:[2,2],25:[4,2],125:[8,3]}[d],m=n*f[0],z=10**f[1],sv=String(m).padStart(f[1]+1,"0"),ip=sv.slice(0,-f[1]),fp=sv.slice(-f[1]).replace(/0+$/,""),r=fp?ip+"."+fp:ip;
+ return{q:n+" ÷ "+d,tk:[...ds(n),"÷",...ds(d)],sl:["× "+f[0],"÷ "+z,"answer"],st:[[d+" is "+z+" ÷ "+f[0]+", so first multiply by "+f[0]+": "+n+" × "+f[0]+" = "+m,rg((""+n).length),[[0,""+m]]],["Now ÷ "+z+": move the point "+f[1]+" place"+(f[1]>1?"s":"")+" left",[100],[[1,r]]],["So "+n+" ÷ "+d+" = "+r,[101],[[2,r]]]]}}},
+{n:"Squares ending in 5",rule:"n × (n + 1), then attach 25",inp:[{l:"Number ending in 5",w:6}],ex:[["45"],["85"],["95"],["125"]],r:()=>[""+(R(1,30)*10+5)],
+ g:v=>{const n=I(v[0],"Number",15,9995);if(n%10!==5)fail("Pick a number that ends in 5, like 85.");const f=(n-5)/10,p=f*(f+1),L=(""+n).length;
+ return{q:n+"²",tk:[...ds(n),"²"],sl:[f+" × "+(f+1),"attach","answer"],st:[["Front part "+f+" times the next number "+(f+1)+" = "+p,rg(L-1),[[0,""+p]]],["5 × 5 always gives 25. Attach 25",[L-1],[[1,"25"]]],["Join: "+n+"² = "+n*n,[100,101],[[2,""+n*n]]]]}}},
+{n:"Squares near 100 or 1000",rule:"(n + d) | d², where d is the distance from the base",inp:[{l:"Number",w:6}],ex:[["96"],["104"],["112"],["988"]],r:()=>{let n=R(86,114);if(n===100)n=97;return[""+n]},
+ g:v=>{const n=I(v[0],"Number",80,1200),base=n<400?100:1000;if(Math.abs(n-base)>(base===100?20:200)||n===base)fail("Pick a number close to 100 (80 to 120) or 1000 (800 to 1200), but not the base itself.");
+ const d=n-base,Lf=n+d,z=base===100?2:3,q=d*d,cy=Math.floor(q/base),rp=String(q%base).padStart(z,"0"),L=(""+n).length;
+ return{q:n+"²",tk:[...ds(n),"²"],sl:["distance","n "+(d<0?"−":"+")+" d","d²","answer"],st:[[n+" is "+Math.abs(d)+(d<0?" below ":" above ")+base,rg(L),[[0,S(d)]]],["Left part: "+n+(d<0?" − ":" + ")+Math.abs(d)+" = "+Lf,[100],[[1,""+Lf]]],["Right part: "+S(d)+"² = "+q+(cy?". Keep the last "+z+" digits "+rp+", carry "+cy:", written with "+z+" digits: "+rp),[100],[[2,rp]]],[(cy?"Add the carry: "+Lf+" + "+cy+" = "+(Lf+cy)+". ":"")+"Join: "+n+"² = "+n*n,[101,102],[[3,""+n*n]]]]}}},
+{n:"Square roots",rule:"Last digit gives the ending, the front gives the start",inp:[{l:"Perfect square",w:7}],ex:[["3969"],["3364"],["9409"],["28224"],["12544"]],r:()=>{const k=R(11,316);return[""+k*k]},
+ g:v=>{const n=I(v[0],"Number",100,99999),r=Math.round(Math.sqrt(n));if(r*r!==n)fail(n+" is not a perfect square. Try 3969 or 9409.");
+ const u=n%10,op={0:[0],1:[1,9],4:[2,8],5:[5],6:[4,6],9:[3,7]}[u],f=Math.floor(n/100),a=Math.floor(Math.sqrt(f)),Lg=(""+n).length;
+ return{q:"√"+n,tk:["√",...ds(n)],sl:["last digit","front part","answer"],st:[["It ends in "+u+", so the root ends in "+op.join(" or "),[Lg],[[0,op.join(" or ")]]],["Cover the last two digits. "+f+" sits between "+a*a+" ("+a+"²) and "+(a+1)**2+" ("+(a+1)+"²), so the root starts with "+a,rg(Lg-2).map(i=>i+1),[[1,""+a]]],[op.length>1?a+" × "+(a+1)+" = "+a*(a+1)+". "+f+(f<a*(a+1)?" is smaller, so take the smaller ending "+op[0]:" is not smaller, so take the bigger ending "+op[1])+": √"+n+" = "+r:"Only one ending is possible: √"+n+" = "+r,[100,101],[[2,""+r]]]]}}},
+{n:"Cube roots",rule:"Last digit (2↔8, 3↔7), then the front",inp:[{l:"Perfect cube",w:7}],ex:[["35937"],["85184"],["117649"],["804357"],["4913"]],r:()=>[""+R(11,99)**3],
+ g:v=>{const n=I(v[0],"Number",1000,970299),r=Math.round(Math.cbrt(n));if(r**3!==n)fail(n+" is not a perfect cube. Try 35937 or 85184.");
+ const m={1:1,2:8,3:7,4:4,5:5,6:6,7:3,8:2,9:9,0:0},u=n%10,f=Math.floor(n/1000),Lg=(""+n).length;let a=0;while((a+1)**3<=f)a++;
+ return{q:"∛"+n,tk:["∛",...ds(n)],sl:["last digit","front part","answer"],st:[["It ends in "+u+", so the root ends in "+m[u]+([2,3,7,8].includes(u)?" (2 ↔ 8 and 3 ↔ 7 swap)":""),[Lg],[[0,""+m[u]]]],["Cover the last three digits. "+f+" sits between "+a**3+" ("+a+"³) and "+(a+1)**3+" ("+(a+1)+"³), so the root starts with "+a,rg(Lg-3).map(i=>i+1),[[1,""+a]]],["Join them: ∛"+n+" = "+r,[100,101],[[2,""+r]]]]}}}
+]};
+
+/* ---------- 02 SIMPLIFICATION ---------- */
+const SIMP={id:"simplification",n:"Simplification",h:168,tag:"BODMAS, fractions, decimals and identities: cut long expressions down fast.",sig:"48 ÷ 4 of 3 = 4",
+mem:[
+ {t:"BODMAS order",f:["( ) → of → ÷ × → + −"],n:"÷ and × go left to right; so do + and −."},
+ {t:"“of”",f:["“of” means ×","and it comes before ÷"],n:"48 ÷ 4 of 3 = 48 ÷ 12 = 4"},
+ {t:"Brackets",f:["( ) → { } → [ ]"],n:"Always start with the innermost bracket and work outwards."},
+ {t:"Adding fractions",f:["a/b + c/d = (ad + bc) ÷ bd"],n:"Quicker: use the LCM of the bottoms. Mixed numbers: wholes first, then the fractions."},
+ {t:"Comparing fractions",f:["a/b > c/d when a × d > c × b"],n:"Cross-multiply; no common bottom needed."},
+ {t:"Squares",f:["(a + b)^2 = a^2 + 2ab + b^2","(a − b)^2 = a^2 − 2ab + b^2","a^2 − b^2 = (a + b)(a − b)"]},
+ {t:"Cubes",f:["a^3 + b^3 = (a + b)(a^2 − ab + b^2)","a^3 − b^3 = (a − b)(a^2 + ab + b^2)"]},
+ {t:"Sum is zero",f:["a + b + c = 0 ⇒","a^3 + b^3 + c^3 = 3abc"]},
+ {t:"Recurring decimals",f:["0.~a = a/9","0.~a~b = ab/99","0.a~b = (ab − a) ÷ 90"],n:"One 9 for each repeating digit, one 0 for each digit that doesn't repeat."},
+ {t:"Continued fractions",f:["solve from the bottom up"],n:"Each level is: number + 1 ÷ (what is below)."}],
+tables:[{t:"Fractions as decimals",wide:1,c:[["1/2","0.5"],["1/3","0.~3"],["1/4","0.25"],["1/5","0.2"],["1/6","0.1~6"],["1/7","0.~1~4~2~8~5~7"],["1/8","0.125"],["1/9","0.~1"],["1/11","0.~0~9"],["1/12","0.08~3"],["1/16","0.0625"],["3/8","0.375"]]}],
+tricks:[
+{n:"BODMAS step by step",rule:"Brackets → of → ÷ × → + −",inp:[{l:"Expression",w:26,t:1}],ex:[["48 ÷ 4 of 3"],["18 − 6 ÷ 3 × 2 + 4"],["[20 − {8 − (5 − 2)}] × 3"],["36 ÷ (9 − 3) of 2 + 7"]],
+ r:()=>{const b=R(2,6),c=R(2,5);return[pick([(b*c*R(1,4))+" ÷ "+b+" of "+c+" + "+R(2,20)+" × "+R(2,9),R(20,60)+" − ("+R(2,9)+" + "+R(2,9)+") × "+R(2,5),"["+R(30,60)+" − {"+R(10,20)+" − ("+R(2,9)+" − "+R(1,2)+")}] ÷ "+R(2,5),R(2,9)+" × "+R(2,9)+" − "+R(10,40)+" ÷ "+R(2,5)+" of 2"])]},
+ g:v=>{const src=String(v[0]??"").trim();if(!src)fail("Type a calculation, like 48 ÷ 4 of 3.");if(src.length>90)fail("Keep it under 90 characters.");
+ const T0=lex(src);chk(T0);const dm=T0.some(o=>o.t==="n"&&o.s.includes(".")),nv=q=>dm?dec(q):qt(q),R0=reduce(T0);
+ if(!R0.steps.length)fail("Add an operation, like 18 − 6 ÷ 3.");if(R0.steps.length>14)fail("That needs more than 14 steps. Try a shorter one.");
+ const sl=[],st=[],W={of:"“of” means ×, and it comes before ÷ and ×",md:"÷ and × next, left to right",as:"then + and −, left to right"};
+ R0.steps.forEach((s,i)=>{const last=i===R0.steps.length-1,lead=s.inB?(s.nOps>1?"Inside the bracket, "+(s.kind==="of"?W.of:s.kind==="md"?"÷ and × first":"+ and −, left to right"):"Brackets first"):last?"Last step":(s.kind==="as"?"Then + and −, left to right":W[s.kind].replace(/^./,c=>c.toUpperCase()));
+  st.push([lead+": "+nv(s.a)+" "+s.op+" "+nv(s.b)+" = "+nv(s.r),[s.k-1,s.k,s.k+1],[[sl.length,nv(s.r)]],show(s.after,dm)]);sl.push((s.inB?"( ":"")+s.op+(s.inB?" )":""))});
+ const an=R0.val;st.push(["Answer: "+src.replace(/\s+/g," ")+" = "+nv(an)+(an.d>1&&!dm?(Math.abs(an.n)>an.d?" = "+qmx(an):"")+" ≈ "+dec(an):""),[0],[[sl.length,nv(an)]]]);sl.push("answer");
+ return{q:src.replace(/\s+/g," "),tk:show(strip(T0),dm),sl,st}}},
+{n:"Add and subtract fractions",rule:"Wholes first, then the LCM of the bottoms",inp:[{l:"Fractions (mixed: 2 1/3)",w:24,t:1}],ex:[["2 1/3 + 3 1/4 - 1 5/6"],["1/2 + 2/3 + 3/4"],["5/6 - 3/8"],["3 1/2 - 1 2/3"]],
+ r:()=>{const f=()=>{const d=pick([2,3,4,5,6,8,9,10,12]);return(Math.random()<.5?R(1,5)+" ":"")+R(1,d-1)+"/"+d};return[f()+" + "+f()+" - "+f()]},
+ g:v=>{const src=String(v[0]??"").replace(/[−–]/g,"-").trim();if(!src)fail("Type fractions like 1/2 + 2/3.");const parts=src.split(/\s*([+-])\s*/).filter((x,i)=>!(i===0&&x===""));let i=0,sg=1;const T=[];
+ if(parts[0]==="+"||parts[0]==="-"){sg=parts[0]==="-"?-1:1;i=1}
+ for(;i<parts.length;i+=2){const t=(parts[i]||"").trim();let m,w=0,n=0,d=1;if(m=t.match(/^(\d+)\s+(\d+)\/(\d+)$/)){w=+m[1];n=+m[2];d=+m[3]}else if(m=t.match(/^(\d+)\/(\d+)$/)){n=+m[1];d=+m[2]}else if(m=t.match(/^(\d+)$/))w=+m[1];else fail("I can't read “"+t+"”. Write 1/2, or a mixed number like 2 1/3.");if(!d||d>999||n>9999||w>9999)fail("Keep the bottoms from 1 to 999.");T.push({s:sg,w,n,d});sg=parts[i+1]==="-"?-1:1}
+ if(T.length<2||T.length>5)fail("Give 2 to 5 fractions joined by + or −.");
+ const tk=[],ix=[];T.forEach((t,j)=>{if(j||t.s<0)tk.push(t.s<0?"−":"+");ix.push(tk.length);tk.push(t.w&&t.n?t.w+"_"+t.n+"/"+t.d:t.n?t.n+"/"+t.d:""+t.w)});
+ const st=[],sl=[],Wt=T.filter(t=>t.w),Fr=T.filter(t=>t.n),W=T.reduce((s,t)=>s+t.s*t.w,0);
+ if(Wt.length&&Fr.length){st.push(["Whole numbers first: "+sj(Wt.map(t=>t.s*t.w))+" = "+S(W),T.map((t,j)=>t.w?ix[j]:-1).filter(x=>x>=0),[[0,S(W)]]]);sl.push("wholes")}
+ let F=Q(0);if(Fr.length){const Lc=Fr.reduce((a,t)=>lcm(a,t.d),1),tops=Fr.map(t=>t.s*t.n*Lc/t.d),Ts=tops.reduce((a,b)=>a+b,0),ls=sl.length;F=Q(Ts,Lc);
+  st.push(["LCM of the bottoms "+Fr.map(t=>t.d).join(", ")+" = "+Lc,T.map((t,j)=>t.n?ix[j]:-1).filter(x=>x>=0),[[ls,""+Lc]]]);sl.push("LCM");
+  st.push(["Make every bottom "+Lc+": "+Fr.map(t=>t.n+"/"+t.d+" = "+t.n*Lc/t.d+"/"+Lc).join(", "),[100+ls],[[ls+1,sj(tops)]]]);sl.push("tops");
+  st.push(["Combine the tops: "+sj(tops)+" = "+S(Ts)+", so the fraction part is "+S(Ts)+"/"+Lc+(F.d!==Lc?" = "+qt(F):""),[101+ls],[[ls+2,qt(F)]]]);sl.push("fraction")}
+ const tot=qa(Q(W),F);st.push([(Wt.length&&Fr.length?"Join: "+S(W)+(F.n<0?" − ":" + ")+qt(Q(Math.abs(F.n),F.d))+" = ":"Answer: ")+qt(tot)+(Math.abs(tot.n)>tot.d&&tot.d>1?" = "+qmx(tot):""),rg(sl.length).map(i=>100+i),[[sl.length,qmx(tot)]]]);sl.push("answer");
+ return{q:src.replace(/\s+/g," ").replace(/-/g,"−"),tk,sl,st}}},
+{n:"Which fraction is biggest?",rule:"Cross-multiply two at a time",inp:[{l:"Fractions",w:20,t:1}],ex:[["3/5, 5/8, 7/11"],["2/3, 3/4, 5/7, 4/5"],["13/16, 7/9"]],r:()=>[rg(3).map(()=>{const d=R(3,15);return R(1,d-1)+"/"+d}).join(", ")],
+ g:v=>{const fs=Fl(v[0],2,5),f=x=>x[0]+"/"+x[1],st=[],sl=[];let best=0;
+ for(let i=1;i<fs.length;i++){const[a,b]=fs[best],[c,d]=fs[i],l=a*d,r=c*b,w=r>l?i:best;st.push(["Cross-multiply "+f(fs[best])+" and "+f(fs[i])+": "+a+" × "+d+" = "+l+", "+c+" × "+b+" = "+r+". "+(l===r?"Equal, so keep "+f(fs[best]):f(fs[w])+" is bigger"),[best,i],[[sl.length,f(fs[w])]]]);sl.push("winner "+i);best=w}
+ st.push(["The biggest is "+f(fs[best]),[best],[[sl.length,f(fs[best])]]]);sl.push("biggest");
+ return{q:fs.map(f).join(", "),tk:fs.map(f),sl,st}}},
+{n:"a² − b²",rule:"(a + b)(a − b): no squaring needed",inp:[{l:"a",w:6},{l:"b",w:6}],ex:[["387","113"],["99","1"],["65","35"],["1001","999"]],r:()=>{const a=R(50,999);return[""+a,""+R(1,a-1)]},
+ g:v=>{const a=I(v[0],"a",2,99999),b=I(v[1],"b",1,99999);
+ return{q:a+"² − "+b+"²",tk:[a+"²","−",b+"²"],sl:["a + b","a − b","answer"],st:[["a² − b² = (a + b)(a − b). Add: "+a+" + "+b+" = "+(a+b),[0,2],[[0,""+(a+b)]]],["Subtract: "+a+" − "+b+" = "+S(a-b),[0,2],[[1,S(a-b)]]],["Multiply: "+(a+b)+" × "+S(a-b)+" = "+S(a*a-b*b),[100,101],[[2,S(a*a-b*b)]]]]}}},
+{n:"Square by splitting",rule:"(a ± b)² = a² ± 2ab + b², with a round",inp:[{l:"Number",w:6}],ex:[["103"],["47"],["98"],["212"]],r:()=>{let n=R(11,999);if(n%10===0)n++;return[""+n]},
+ g:v=>{const n=I(v[0],"Number",11,9999);let r=Math.round(n/100)*100;if(r===0||Math.abs(n-r)>12)r=Math.round(n/10)*10;const s=n-r;if(s===0)fail("Pick a number that isn't already round, like 103 or 47.");
+ const a2=r*r,m=2*r*s,b2=s*s,L=(""+n).length;
+ return{q:n+"²",tk:[...ds(n),"²"],sl:[r+"²","2 × "+r+" × "+S(s),S(s)+"²","answer"],st:[["Split "+n+" = "+r+(s<0?" − ":" + ")+Math.abs(s)+". Square the round part: "+r+"² = "+a2,rg(L),[[0,""+a2]]],["Twice the product: 2 × "+r+" × "+S(s)+" = "+S(m),[100],[[1,S(m)]]],["Square the small part: "+S(s)+"² = "+b2,[],[[2,""+b2]]],["Add: "+a2+(m<0?" − ":" + ")+Math.abs(m)+" + "+b2+" = "+n*n,[100,101,102],[[3,""+n*n]]]]}}},
+{n:"Three cubes that add to 0",rule:"a + b + c = 0 ⇒ a³ + b³ + c³ = 3abc",inp:[{l:"a",w:4},{l:"b",w:4},{l:"c",w:4}],ex:[["7","-4","-3"],["-12","7","5"],["10","-6","-4"]],r:()=>{let a=R(-20,20)||5,b=R(-20,20)||-3;if(a+b===0)b++;return[""+a,""+b,""+(-a-b)]},
+ g:v=>{const[a,b,c]=v.map((x,i)=>I(x,"abc"[i],-99,99)),s=a+b+c;if(s!==0)fail("For this shortcut a + b + c must be 0. Yours add up to "+S(s)+". Try 7, −4, −3.");const pw=x=>(x<0?"("+S(x)+")":""+x);
+ return{q:pw(a)+"³ + "+pw(b)+"³ + "+pw(c)+"³",tk:[pw(a)+"³","+",pw(b)+"³","+",pw(c)+"³"],sl:["a + b + c","rule","answer"],st:[["Check: "+sj([a,b,c])+" = 0 ✓, so the shortcut works",[0,2,4],[[0,"0 ✓"]]],["So the sum of the cubes is 3abc = 3 × "+[a,b,c].map(pw).join(" × "),[100],[[1,"3abc"]]],["= "+S(3*a*b*c)+"  (no cubing needed)",[101],[[2,S(3*a*b*c)]]]]}}},
+{n:"Continued fractions",rule:"Start at the bottom and climb",inp:[{l:"Numbers, top to bottom",w:16,t:1}],ex:[["1, 2, 3, 4"],["2, 1, 1, 2"],["0, 1, 2, 3"]],r:()=>[rg(R(3,4)).map(i=>i?R(1,5):R(0,3)).join(", ")],
+ g:v=>{const t=Ls(v[0],"Each number",0,99,2,6);if(t.slice(1).some(x=>x<1))fail("After the first number, use numbers from 1 up.");const tk=[],ix=[],n=t.length;
+ t.forEach((x,i)=>{ix.push(tk.length);tk.push(""+x);if(i<n-1)tk.push("+","1","÷",...(i<n-2?["("]:[]))});for(let i=0;i<n-2;i++)tk.push(")");
+ let cur=Q(t[n-1]);const st=[["Start at the very bottom: "+t[n-1],[ix[n-1]],[[0,""+t[n-1]]]]],sl=["bottom"];
+ for(let i=n-2;i>=0;i--){const inv=qd(Q(1),cur),nw=qa(Q(t[i]),inv);st.push(["Climb up: "+t[i]+" + 1 ÷ "+qtp(cur)+" = "+t[i]+" + "+qt(inv)+" = "+qt(nw)+(i===0&&nw.d>1&&nw.n>nw.d?" = "+qmx(nw):""),[ix[i],100+sl.length-1],[[sl.length,qt(nw)]]]);sl.push(i?"level "+(i+1):"answer");cur=nw}
+ return{q:"["+t.join("; ")+"]",tk,sl,st}}},
+{n:"Recurring decimal → fraction",rule:"9 for each repeating digit, 0 for each that doesn't",inp:[{l:"Whole part",w:4},{l:"Digits that don't repeat",w:5},{l:"Repeating digits",w:5}],ex:[["0","","3"],["0","4","5"],["2","","45"],["0","12","3"]],r:()=>[""+R(0,5),Math.random()<.5?"":""+R(1,9),""+R(1,98)],
+ g:v=>{const w=I(v[0],"Whole part",0,999),a=String(v[1]??"").trim(),b=String(v[2]??"").trim();if(!/^\d{0,4}$/.test(a))fail("Digits that don't repeat: up to 4 digits, or leave it empty.");if(!/^\d{1,4}$/.test(b))fail("Repeating digits: 1 to 4 digits.");
+ const na=a?+a:0,top=+(a+b)-na,bot=+("9".repeat(b.length)+"0".repeat(a.length)),fq=Q(top,bot),tot=qa(Q(w),fq),wl=(""+w).length,dI=rg(a.length+b.length).map(i=>wl+1+i);
+ const st=[["Write the digits after the point once: "+(a+b)+(a?". Take away the part that doesn't repeat: "+(a+b)+" − "+a+" = "+top:""),dI,[[0,""+top]]],["Bottom: one 9 for each repeating digit"+(a?" and one 0 for each digit that doesn't repeat":"")+": "+bot,dI,[[1,""+bot]]],["Simplify: "+top+"/"+bot+(fq.d!==bot?" = "+qt(fq):" (already simplest)"),[100,101],[[2,qt(fq)]]]],sl=["top","bottom","fraction"];
+ if(w){st.push(["Add the whole part: "+w+" + "+qt(fq)+" = "+qt(tot)+(tot.d>1?" = "+qmx(tot):""),[0,102],[[3,qmx(tot)]]]);sl.push("answer")}
+ return{q:w+"."+a+[...b].map(c=>"~"+c).join("")+"…",tk:[...ds(w),".",...a,...[...b].map(c=>"~"+c),"…"],sl,st}}}
+]};
+
+/* ---------- 03 NUMBER SYSTEM ---------- */
+const NUMS={id:"number-system",n:"Number System",h:208,tag:"Divisibility, factors, unit digits, trailing zeros and remainders.",sig:"7^95 ends in 3",
+mem:[
+ {t:"The number family",f:["natural ⊂ whole ⊂ integers ⊂ rational ⊂ real"],n:"Whole numbers add 0, integers add negatives; √2 and π are irrational."},
+ {t:"Primes",f:["1 is neither prime nor composite","2 is the only even prime","25 primes below 100"],n:"To test n, try primes up to √n only."},
+ {t:"Co-primes",f:["HCF(a, b) = 1"],n:"8 and 15 are co-prime even though neither is prime."},
+ {t:"Divisibility",f:["2: last digit · 4: last 2 · 8: last 3","3, 9: digit sum · 5: ends 0/5 · 10: ends 0","11: alternate sums differ by 0, 11, 22…","7: double the last digit, subtract, repeat"],n:"6 = 2 and 3 · 12 = 3 and 4 (split into co-primes)."},
+ {t:"Counting factors",f:["N = p^a × q^b","factors = (a + 1)(b + 1)","sum = (1 + p + … + p^a)(1 + q + … + q^b)","product = N^(factors ÷ 2)"]},
+ {t:"Unit digit of a power",f:["0, 1, 5, 6 → never change","4, 9 → cycle of 2","2, 3, 7, 8 → cycle of 4"],n:"Divide the power by 4; a remainder of 0 means the 4th in the cycle."},
+ {t:"Trailing zeros of n!",f:["n/5 + n/25 + n/125 + …"],n:"Drop the decimals each time. Each zero needs a 2 × 5, and 5s run out first."},
+ {t:"Sums",f:["1 + 2 + … + n = n(n + 1) ÷ 2","1^2 + … + n^2 = n(n + 1)(2n + 1) ÷ 6","1^3 + … + n^3 = [n(n + 1) ÷ 2]^2","n odd numbers: n^2 · n even: n(n + 1)"]},
+ {t:"Number of terms",f:["(last − first) ÷ step + 1"],n:"3-digit multiples of 7: (994 − 105) ÷ 7 + 1 = 128"},
+ {t:"Remainder rules",f:["Fermat: a^(p−1) ÷ p leaves 1","Wilson: (p − 1)! ÷ p leaves p − 1","a^n − b^n is divisible by a − b"],n:"p is prime and a is not a multiple of p."}],
+tables:[{t:"Primes below 100",c:[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97].map((p,i)=>["#"+(i+1),""+p])},{t:"Unit-digit cycles",wide:1,c:[["2","2, 4, 8, 6"],["3","3, 9, 7, 1"],["4","4, 6"],["7","7, 9, 3, 1"],["8","8, 4, 2, 6"],["9","9, 1"],["0, 1, 5, 6","stay"]]}],
+tricks:[
+{n:"Divisibility tests",rule:"Check a few digits instead of dividing",inp:[{l:"Test",s:[["2","by 2"],["3","by 3"],["4","by 4"],["5","by 5"],["6","by 6"],["7","by 7"],["8","by 8"],["9","by 9"],["10","by 10"],["11","by 11"]]},{l:"Number",w:12}],ex:[["11","2728"],["7","343"],["9","6174"],["8","5136"],["3","2743"],["6","2452"]],r:()=>[pick(["2","3","4","5","6","7","8","9","10","11"]),""+R(100,999999)],
+ g:v=>{const r=+v[0],n=I(v[1],"Number",1,r===7?999999999:999999999999),s=""+n,l=s.length,D=dg(n),al=rg(l),ok=b=>b?"divisible ✓":"not divisible ✗",vd=b=>b?"✓":"✗";let sl,st;
+ if(r===11){const A=D.filter((_,i)=>i%2===0),B=D.filter((_,i)=>i%2),a=A.reduce((x,y)=>x+y,0),b=B.reduce((x,y)=>x+y,0),f=a-b,y=f%11===0;sl=["1st, 3rd, …","2nd, 4th, …","difference","verdict"];
+  st=[["Add every other digit, starting from the first: "+A.join(" + ")+" = "+a,al.filter(i=>i%2===0),[[0,""+a]]],[B.length?"Add the rest: "+B.join(" + ")+" = "+b:"No other digits, so 0",al.filter(i=>i%2),[[1,""+b]]],["Difference: "+a+" − "+b+" = "+S(f),[100,101],[[2,S(f)]]],[(f===0?"0 counts as a multiple of 11":y?S(f)+" is a multiple of 11":S(f)+" is not a multiple of 11")+", so "+n+" is "+ok(y),[102],[[3,vd(y)]]]]}
+ else if(r===7){sl=[];st=[];let m=n;while(m>=70&&sl.length<10){const a=Math.floor(m/10),b=m%10,nm=a-2*b;st.push(["Cut off the last digit "+b+", double it to "+2*b+", take it from "+a+": "+a+" − "+2*b+" = "+S(nm),sl.length?[100+sl.length-1]:[l-1],[[sl.length,S(nm)]]]);sl.push("step "+(sl.length+1));m=Math.abs(nm)}
+  const y=m%7===0;st.push([m+(y?" is a multiple of 7":" is not a multiple of 7")+", so "+n+" is "+ok(y),sl.length?[100+sl.length-1]:al,[[sl.length,vd(y)]]]);sl.push("verdict")}
+ else if(r===3||r===9){const sm=D.reduce((x,y)=>x+y,0),y=sm%r===0;sl=["digit sum","÷ "+r,"verdict"];st=[["Add every digit: "+D.join(" + ")+" = "+sm,al,[[0,""+sm]]],[sm+" ÷ "+r+(sm%r?" leaves "+sm%r:" = "+sm/r+", exact"),[100],[[1,sm%r?"r "+sm%r:""+sm/r]]],["So "+n+" is "+ok(y),[101],[[2,vd(y)]]]]}
+ else if(r===6){const sm=D.reduce((x,y)=>x+y,0),ev=n%2===0,t3=sm%3===0,y=ev&&t3;sl=["even?","digit sum","verdict"];st=[["By 6 means by 2 and by 3. Last digit "+D[l-1]+(ev?" is even ✓":" is odd ✗"),[l-1],[[0,ev?"even":"odd"]]],["Digit sum "+D.join(" + ")+" = "+sm+(t3?", a multiple of 3 ✓":", not a multiple of 3 ✗"),al,[[1,""+sm]]],["It needs both, so "+n+" is "+ok(y),[100,101],[[2,vd(y)]]]]}
+ else{const k={2:1,5:1,10:1,4:2,8:3}[r],vv=+s.slice(-k),y=vv%r===0;sl=[k>1?"last "+k:"last digit","÷ "+r,"verdict"];st=[["For "+r+", look at "+(k>1?"the last "+k+" digits":"the last digit")+" only: "+vv,rg(Math.min(k,l)).map(i=>l-1-i),[[0,""+vv]]],[vv+" ÷ "+r+(vv%r?" leaves "+vv%r:" = "+vv/r+", exact"),[100],[[1,vv%r?"r "+vv%r:""+vv/r]]],["So "+n+" is "+ok(y),[101],[[2,vd(y)]]]]}
+ return{q:n+" by "+r,tk:ds(n),sl,st}}},
+{n:"Factors: count, sum, product",rule:"Prime powers + 1, multiplied",inp:[{l:"Number",w:9}],ex:[["720"],["72"],["36"],["360"]],r:()=>[""+pick([2,3,4,6,8,12])*pick([5,9,15,25,27,35,49])],
+ g:v=>{const n=I(v[0],"Number",2,10000000),f=pf(n),cnt=f.reduce((s,[,e])=>s*(e+1),1),sums=f.map(([p,e])=>(p**(e+1)-1)/(p-1)),sum=sums.reduce((a,b)=>a*b,1),odd=f.filter(([p])=>p!==2).reduce((s,[,e])=>s*(e+1),1),L=(""+n).length,sr=Math.round(Math.sqrt(n)),prod=cnt%2?sr+"^"+cnt:n+"^"+cnt/2;
+ return{q:""+n,tk:ds(n),sl:["primes","how many","sum","odd · even","product"],st:[["Break "+n+" into primes: "+n+" = "+pfs(f),rg(L),[[0,pfs(f)]]],["Number of factors: add 1 to each power and multiply: "+f.map(([,e])=>"("+e+" + 1)").join(" × ")+" = "+cnt,[100],[[1,""+cnt]]],["Sum of factors: "+f.map(([p,e])=>"("+rg(e+1).map(k=>k?(k>1?p+"^"+k:""+p):"1").join(" + ")+")").join(" × ")+" = "+(sums.length>1?sums.join(" × ")+" = ":"")+sum,[100],[[2,""+sum]]],[f[0][0]===2?"Odd factors: leave out the 2s → "+odd+". Even factors: "+cnt+" − "+odd+" = "+(cnt-odd):"There is no 2, so all "+cnt+" factors are odd",[101],[[3,odd+" · "+(cnt-odd)]]],["Product of all factors = "+n+"^("+cnt+" ÷ 2) = "+prod,[101],[[4,prod]]]]}}},
+{n:"Is it prime?",rule:"Test primes up to √n only",inp:[{l:"Number",w:9}],ex:[["137"],["391"],["221"],["997"]],r:()=>[""+(R(50,4999)*2+1)],
+ g:v=>{const n=I(v[0],"Number",2,9999999),k=Math.floor(Math.sqrt(n)),pr=[];for(let p=2;p<=k;p++)if(pf(p).length===1&&pf(p)[0][1]===1)pr.push(p);const d=pr.find(p=>n%p===0),L=(""+n).length,sh=a=>a.length>7?a.slice(0,4).join(", ")+", …, "+a.slice(-2).join(", "):a.join(", ");
+ return{q:""+n,tk:ds(n),sl:["test up to","result","verdict"],st:[[pr.length?"√"+n+" ≈ "+(Math.sqrt(n)).toFixed(1)+", so only test primes up to "+k+" ("+pr.length+" of them)":"√"+n+" is below 2, nothing to test",rg(L),[[0,"≤ "+k]]],[d?"Try "+sh(pr.slice(0,pr.indexOf(d)+1))+": "+d+" divides it! "+n+" = "+d+" × "+n/d:pr.length?"Try "+sh(pr)+": none of them divide "+n:"No primes to try",[100],[[1,d?d+" × "+n/d:"none divide"]]],[d?n+" is not prime: it is composite":n+" is prime",[101],[[2,d?"composite":"prime"]]]]}}},
+{n:"Unit digit of a power",rule:"Last digits repeat in a cycle of 1, 2 or 4",inp:[{l:"Base",w:6},{l:"Power",w:6}],ex:[["7","95"],["2","100"],["34","57"],["1993","1993"]],r:()=>[""+R(2,99),""+R(10,500)],
+ g:v=>{const a=I(v[0],"Base",1,9999999),b=I(v[1],"Power",1,99999999),u=a%10,cy=[u];let x=u;for(;;){x=x*u%10;if(x===cy[0])break;cy.push(x);if(cy.length>4)break}const Lc=cy.length,m=b%Lc,pos=m||Lc,ans=cy[pos-1],la=(""+a).length;
+ return{q:a+"^"+b,tk:[...ds(a),"^"+b],sl:["last digit","cycle","position","unit digit"],st:[["Only the last digit matters: "+u,[la-1],[[0,""+u]]],[Lc===1?"Powers of "+u+" always end in "+u:"Last digits of "+u+"¹, "+u+"², …: "+cy.join(", ")+", then it repeats. A cycle of "+Lc,[100],[[1,cy.join(", ")]]],[Lc===1?"No cycle to count":b+" ÷ "+Lc+" leaves "+m+(m?", so take number "+m+" in the cycle":", which means the last one in the cycle"),[la],[[2,"#"+pos]]],["So "+a+"^"+b+" ends in "+ans,[101,102],[[3,""+ans]]]]}}},
+{n:"Trailing zeros of n!",rule:"n/5 + n/25 + n/125 + …",inp:[{l:"n",w:8}],ex:[["50"],["100"],["250"],["1000"]],r:()=>[""+R(20,2000)],
+ g:v=>{const n=I(v[0],"n",1,99999999),L=(""+n).length,st=[],sl=[],qs=[];let p=5;while(p<=n){const q=Math.floor(n/p);qs.push(q);st.push([(p===5?"Each zero needs a 2 × 5, and 5s run out first. Count them: ":"Some numbers hold another 5 (multiples of "+p+"): ")+n+" ÷ "+p+" = "+q+(n%p?" (drop the decimal)":""),p===5?rg(L):[100+sl.length-1],[[sl.length,""+q]]]);sl.push("÷ "+p);p*=5}
+ if(!st.length){st.push(["Below 5 there is no 5, so "+n+"! has no trailing zeros",rg(L),[[0,"0"]]]);sl.push("zeros")}else{const t=qs.reduce((a,b)=>a+b,0);st.push(["Add them: "+qs.join(" + ")+" = "+t+" zeros at the end of "+n+"!",rg(qs.length).map(i=>100+i),[[sl.length,""+t]]]);sl.push("zeros")}
+ return{q:n+"!",tk:[...ds(n),"!"],sl,st}}},
+{n:"Remainder of a big power",rule:"Remainders of powers repeat: find the cycle",inp:[{l:"Base",w:5},{l:"Power",w:7},{l:"Divide by",w:4}],ex:[["2","100","7"],["5","40","7"],["3","50","8"],["7","2026","10"]],r:()=>[""+R(2,20),""+R(10,500),""+R(3,13)],
+ g:v=>{const a=I(v[0],"Base",2,99999),n=I(v[1],"Power",1,99999999),m=I(v[2],"Divisor",2,99),r=a%m,s=[null],seen=new Map();let x=1,i0=1,j=2;
+ for(let k=1;k<=m+2;k++){x=x*r%m;if(seen.has(x)){i0=seen.get(x);j=k;break}seen.set(x,k);s.push(x)}
+ const lam=j-i0,idx=n<i0?n:i0+((n-i0)%lam),ans=s[idx],la=(""+a).length,shown=s.slice(1,Math.min(j,9)).map((y,k)=>r+"^"+(k+1)+" → "+y).join(", ")+(j>9?", …":"");
+ return{q:a+"^"+n+" ÷ "+m,tk:[...ds(a),"^"+n,"÷",...ds(m)],sl:["base left over","cycle","position","remainder"],st:[[a>=m?a+" ÷ "+m+" leaves "+r+", so work with "+r:"The base "+a+" is already below "+m,rg(la),[[0,""+r]]],["Remainders of the powers: "+shown+" — then it repeats every "+lam,[100],[[1,"every "+lam]]],[i0===1?n+" ÷ "+lam+" leaves "+n%lam+(n%lam?", so take power "+idx+" in the cycle":", which means the last one: power "+lam):"The cycle starts at power "+i0+"; power "+n+" lands on power "+idx,[la],[[2,"power "+idx]]],["So "+a+"^"+n+" ÷ "+m+" leaves "+ans,[101,102],[[3,""+ans]]]]}}},
+{n:"Count and add multiples",rule:"terms = (last − first) ÷ step + 1",inp:[{l:"Multiples of",w:4},{l:"From",w:7},{l:"To",w:7}],ex:[["7","1","100"],["7","100","999"],["5","51","100"],["6","1","1000"]],r:()=>{const A=R(1,200);return[""+R(3,13),""+A,""+(A+R(60,900))]},
+ g:v=>{const k=I(v[0],"Step",1,9999),A=I(v[1],"From",0,99999999),B=I(v[2],"To",0,99999999);if(A>B)fail("“From” must not be bigger than “To”.");const f=Math.ceil(A/k)*k,l=Math.floor(B/k)*k;if(f>l)fail("There are no multiples of "+k+" between "+A+" and "+B+".");const c=(l-f)/k+1,su=c*(f+l)/2;
+ return{q:"multiples of "+k+", "+A+" to "+B,tk:["multiples of",""+k,"from",""+A,"to",""+B],sl:["first","last","how many","sum"],st:[["First multiple of "+k+" from "+A+": "+f,[1,3],[[0,""+f]]],["Last multiple of "+k+" up to "+B+": "+l,[1,5],[[1,""+l]]],["How many: ("+l+" − "+f+") ÷ "+k+" + 1 = "+c,[100,101],[[2,""+c]]],["Sum = terms × (first + last) ÷ 2 = "+c+" × "+(f+l)+" ÷ 2 = "+su,[100,101,102],[[3,""+su]]]]}}},
+{n:"Sum of the first n",rule:"A formula for each pattern",inp:[{l:"Pattern",s:[["0","1 + 2 + 3 + …"],["1","1² + 2² + …"],["2","1³ + 2³ + …"],["3","odd: 1 + 3 + 5 + …"],["4","even: 2 + 4 + 6 + …"]]},{l:"n (how many)",w:6}],ex:[["0","50"],["1","10"],["2","10"],["3","25"],["4","30"]],r:()=>[""+R(0,4),""+R(5,100)],
+ g:v=>{const t=+v[0],n=I(v[1],"n",1,10000),F=["n(n + 1) ÷ 2","n(n + 1)(2n + 1) ÷ 6","[n(n + 1) ÷ 2]^2","n^2","n(n + 1)"][t],P=[n+" × "+(n+1)+" ÷ 2",n+" × "+(n+1)+" × "+(2*n+1)+" ÷ 6","("+n+" × "+(n+1)+" ÷ 2)^2 = "+n*(n+1)/2+"^2",n+"^2",n+" × "+(n+1)][t],val=[n*(n+1)/2,n*(n+1)*(2*n+1)/6,(n*(n+1)/2)**2,n*n,n*(n+1)][t];
+ const tk=[["1","+","2","+","3","+","…","+",""+n],["1²","+","2²","+","…","+",n+"²"],["1³","+","2³","+","…","+",n+"³"],["1","+","3","+","5","+","…","+",""+(2*n-1)],["2","+","4","+","6","+","…","+",""+2*n]][t];
+ return{q:["1 + … + "+n,"1² + … + "+n+"²","1³ + … + "+n+"³","first "+n+" odd","first "+n+" even"][t],tk,sl:["formula","n = "+n,"sum"],st:[["The formula: "+F,[],[[0,F]]],["Put n = "+n+": "+P,[tk.length-1],[[1,P.split(" = ")[0]]]],["Sum = "+val,[101],[[2,""+val]]]]}}}
+]};
+
+/* ---------- 04 HCF AND LCM ---------- */
+const HCF={id:"hcf-and-lcm",n:"HCF and LCM",h:140,tag:"Prime powers, Euclid's division and the classic remainder questions.",sig:"HCF × LCM = a × b",
+mem:[
+ {t:"Prime method",f:["HCF: common primes, lowest powers","LCM: every prime, highest powers"],n:"84 = 2² × 3 × 7, 126 = 2 × 3² × 7 → HCF 42, LCM 252"},
+ {t:"The product rule",f:["HCF × LCM = a × b"],n:"Only for two numbers."},
+ {t:"HCF divides LCM",f:["the HCF always divides the LCM"],n:"If it doesn't, the question has no answer."},
+ {t:"Fractions",f:["HCF = HCF of tops ÷ LCM of bottoms","LCM = LCM of tops ÷ HCF of bottoms"],n:"Simplify each fraction first."},
+ {t:"Special pairs",f:["co-prime: HCF = 1, LCM = a × b","a is a multiple of b: HCF = b, LCM = a"]},
+ {t:"Same remainder",f:["greatest divisor = HCF of the differences"],n:"11, 17, 29 → differences 6, 12 → 6"},
+ {t:"Different remainders",f:["HCF(a − r₁, b − r₂)"],n:"Take each remainder away first."},
+ {t:"Least number",f:["leaves r every time: LCM + r","short by k every time: LCM − k"]},
+ {t:"Which one?",f:["greatest, largest, maximum size → HCF","least, smallest, together again → LCM"]},
+ {t:"Euclid's division",f:["HCF(a, b) = HCF(b, a mod b)"],n:"Divide, then divide the divisor by the left over, until the left over is 0."}],
+tricks:[
+{n:"HCF by division",rule:"Divide the divisor by the left over until it hits 0",inp:[{l:"First number",w:8},{l:"Second number",w:8}],ex:[["84","126"],["1657","2037"],["391","667"],["1071","462"]],r:()=>{const h=R(2,40);return[""+h*R(2,40),""+h*R(2,40)]},
+ g:v=>{let a=I(v[0],"First number",1,999999),b=I(v[1],"Second number",1,999999);const A=a,B=b;if(a<b)[a,b]=[b,a];const st=[],sl=[],tk=[...ds(A),",",...ds(B)];
+ const D=[];while(b){D.push([a,b,Math.floor(a/b),a%b]);[a,b]=[b,a%b]}
+ const pushD=([x,y,q,r])=>{st.push([(sl.length?"Divide the last divisor by the left over: ":"Divide the bigger by the smaller: ")+x+" ÷ "+y+" = "+q+", left over "+r,sl.length?[100+sl.length-1]:rg(tk.length).filter(i=>tk[i]!==","),[[sl.length,""+r]]]);sl.push(x+" ÷ "+y)};
+ if(D.length<=10)D.forEach(pushD);else{D.slice(0,8).forEach(pushD);const rest=D.slice(8);st.push(["Keep going the same way ("+rest.length+" more divisions): left overs "+rest.map(d=>d[3]).join(", "),[100+sl.length-1],[[sl.length,"0"]]]);sl.push("… "+rest.length+" more")}
+ const H=a;st.push(["Left over 0, so the last divisor "+H+" is the HCF",[100+sl.length-1],[[sl.length,""+H]]]);sl.push("HCF");st.push(["And LCM = "+A+" × "+B+" ÷ "+H+" = "+A/H*B,[100+sl.length-1],[[sl.length,""+A/H*B]]]);sl.push("LCM");
+ return{q:A+", "+B,tk,sl,st}}},
+{n:"HCF and LCM by primes",rule:"Lowest powers for HCF, highest for LCM",inp:[{l:"Numbers",w:16,t:1}],ex:[["84, 126, 210"],["36, 48"],["12, 15, 20"],["72, 108, 180"]],r:()=>{const h=pick([2,3,4,6,12]);return[rg(R(2,3)).map(()=>h*R(2,12)).join(", ")]},
+ g:v=>{const a=Ls(v[0],"Each number",2,99999,2,3),fs=a.map(pf),ps=[...new Set(fs.flat().map(x=>x[0]))].sort((x,y)=>x-y),ex=(f,p)=>(f.find(x=>x[0]===p)||[p,0])[1];
+ const hc=ps.map(p=>[p,Math.min(...fs.map(f=>ex(f,p)))]).filter(x=>x[1]>0),lc=ps.map(p=>[p,Math.max(...fs.map(f=>ex(f,p)))]),H=hc.reduce((s,[p,e])=>s*p**e,1),Lc=lc.reduce((s,[p,e])=>s*p**e,1),tk=[];a.forEach((x,i)=>{if(i)tk.push(",");tk.push(""+x)});
+ const st=a.map((x,i)=>["Break "+x+" into primes: "+pfs(fs[i]),[2*i],[[i,pfs(fs[i])]]]);
+ st.push(["HCF: primes in every number, lowest power: "+(hc.length?pfs(hc)+" = "+H:"none in common, so 1"),rg(a.length).map(i=>100+i),[[a.length,""+H]]]);st.push(["LCM: every prime, highest power: "+pfs(lc)+" = "+Lc,rg(a.length).map(i=>100+i),[[a.length+1,""+Lc]]]);
+ return{q:a.join(", "),tk,sl:[...a.map(x=>x+" ="),"HCF","LCM"],st}}},
+{n:"Find the other number",rule:"HCF × LCM = first × second",inp:[{l:"HCF",w:5},{l:"LCM",w:7},{l:"One number",w:6}],ex:[["12","72","24"],["16","96","32"],["11","693","77"]],r:()=>{const h=R(2,12),x=R(2,9);let y=R(2,9);while(gcd(x,y)!==1)y++;return[""+h,""+h*x*y,""+h*x]},
+ g:v=>{const h=I(v[0],"HCF",1,99999),l=I(v[1],"LCM",1,99999999),a=I(v[2],"The number",1,99999999);if(l%h)fail("The HCF must divide the LCM, but "+h+" doesn't divide "+l+".");if(a%h||l%a)fail("The number must be a multiple of the HCF and a factor of the LCM.");const b=h*l/a;if(gcd(a,b)!==h)fail("No number fits: HCF("+a+", "+b+") would be "+gcd(a,b)+", not "+h+".");
+ return{q:"HCF "+h+", LCM "+l+", "+a,tk:[""+h,"×",""+l,"=",""+a,"×","?"],sl:["HCF × LCM","other number","check"],st:[["For two numbers, HCF × LCM = first × second. Left side: "+h+" × "+l+" = "+h*l,[0,2],[[0,""+h*l]]],["Other number = "+h*l+" ÷ "+a+" = "+b,[100,4],[[1,""+b]]],["Check: HCF("+a+", "+b+") = "+h+" ✓ and LCM = "+l+" ✓",[101],[[2,"✓"]]]]}}},
+{n:"HCF and LCM of fractions",rule:"HCF = HCF tops ÷ LCM bottoms · LCM = LCM tops ÷ HCF bottoms",inp:[{l:"Fractions",w:18,t:1}],ex:[["2/3, 4/9, 8/15"],["1/2, 3/4, 5/6"],["9/10, 12/25, 18/35"]],r:()=>[rg(3).map(()=>{const d=R(2,15);let n=R(1,12);while(gcd(n,d)>1)n++;return n+"/"+d}).join(", ")],
+ g:v=>{const fs=Fl(v[0],2,4).map(([n,d])=>{const g=gcd(n,d);return[n/g,d/g]}),T=fs.map(f=>f[0]),B=fs.map(f=>f[1]),hT=T.reduce(gcd),lB=B.reduce(lcm),lT=T.reduce(lcm),hB=B.reduce(gcd),tk=[];fs.forEach((f,i)=>{if(i)tk.push(",");tk.push(f[0]+"/"+f[1])});const al=rg(fs.length).map(i=>2*i);
+ return{q:fs.map(f=>f[0]+"/"+f[1]).join(", "),tk,sl:["HCF of tops","LCM of bottoms","HCF","LCM of tops","HCF of bottoms","LCM"],st:[["HCF of the tops "+T.join(", ")+" = "+hT,al,[[0,""+hT]]],["LCM of the bottoms "+B.join(", ")+" = "+lB,al,[[1,""+lB]]],["HCF = "+hT+"/"+lB+(Q(hT,lB).d!==lB?" = "+qt(Q(hT,lB)):""),[100,101],[[2,qt(Q(hT,lB))]]],["LCM of the tops "+T.join(", ")+" = "+lT,al,[[3,""+lT]]],["HCF of the bottoms "+B.join(", ")+" = "+hB,al,[[4,""+hB]]],["LCM = "+lT+"/"+hB+(Q(lT,hB).d!==hB?" = "+qt(Q(lT,hB)):""),[103,104],[[5,qt(Q(lT,hB))]]]]}}},
+{n:"Same remainder",rule:"Greatest divisor = HCF of the differences",inp:[{l:"Numbers",w:16,t:1}],ex:[["11, 17, 29"],["43, 91, 183"],["1305, 4665, 6905"]],r:()=>{const H=R(3,30),r=R(0,H-1),s=new Set();while(s.size<3)s.add(H*R(2,30)+r);return[[...s].join(", ")]},
+ g:v=>{const u=[...new Set(Ls(v[0],"Each number",1,99999999,2,4))].sort((x,y)=>x-y);if(u.length<2)fail("Give at least two different numbers.");const df=u.slice(1).map((x,i)=>x-u[i]),H=df.reduce(gcd),r=u[0]%H,tk=[];u.forEach((x,i)=>{if(i)tk.push(",");tk.push(""+x)});
+ return{q:u.join(", "),tk,sl:["differences","HCF","remainder"],st:[["Take the differences: "+u.slice(1).map((x,i)=>x+" − "+u[i]+" = "+(x-u[i])).join(", "),rg(u.length).map(i=>2*i),[[0,df.join(", ")]]],["HCF of the differences "+df.join(", ")+" = "+H,[100],[[1,""+H]]],["Check: every number ÷ "+H+" leaves "+r+(H===1?" (1 always works, so this is weak)":" ✓"),[101],[[2,"r "+r]]]]}}},
+{n:"Different remainders",rule:"Take the remainders off, then HCF",inp:[{l:"First number",w:7},{l:"leaves",w:4},{l:"Second number",w:7},{l:"leaves",w:4}],ex:[["1657","6","2037","5"],["17","2","23","3"],["70","5","125","8"]],r:()=>{const H=R(9,40),r1=R(0,8),r2=R(0,8);return[""+(H*R(2,30)+r1),""+r1,""+(H*R(2,30)+r2),""+r2]},
+ g:v=>{const a=I(v[0],"First number",1,99999999),r1=I(v[1],"Remainder",0,99999),b=I(v[2],"Second number",1,99999999),r2=I(v[3],"Remainder",0,99999);if(r1>=a||r2>=b)fail("A remainder must be smaller than its number.");const A=a-r1,B=b-r2,H=gcd(A,B);if(H<=Math.max(r1,r2))fail("No divisor works: HCF("+A+", "+B+") = "+H+", which is not bigger than both remainders.");
+ return{q:a+" r "+r1+", "+b+" r "+r2,tk:[""+a,"leaves",""+r1,",",""+b,"leaves",""+r2],sl:["first − r","second − r","HCF","check"],st:[["Take the remainder off: "+a+" − "+r1+" = "+A,[0,2],[[0,""+A]]],["And "+b+" − "+r2+" = "+B,[4,6],[[1,""+B]]],["HCF("+A+", "+B+") = "+H,[100,101],[[2,""+H]]],["Check: "+a+" ÷ "+H+" leaves "+a%H+", "+b+" ÷ "+H+" leaves "+b%H+" ✓",[102],[[3,"✓"]]]]}}},
+{n:"Least number with a remainder",rule:"LCM + r, or LCM − k",inp:[{l:"Divisors",w:14,t:1},{l:"Condition",s:[["0","leaves remainder"],["1","is short by"]]},{l:"r or k",w:4}],ex:[["12, 15, 20, 54","0","8"],["4, 6","0","1"],["12, 16, 18","1","5"],["4, 6","1","1"]],r:()=>{const d=[...new Set(rg(3).map(()=>pick([2,3,4,5,6,8,9,10,12,15,18,20])))];if(d.length<2)d.push(d[0]===7?8:7);return[d.join(", "),""+R(0,1),""+R(1,Math.min(...d)-1)]},
+ g:v=>{const ds_=Ls(v[0],"Each divisor",2,9999,2,5),md=+v[1],k=I(v[2],"r or k",0,9999),mn=Math.min(...ds_);if(k>=mn)fail("It must be smaller than every divisor (below "+mn+").");const Lc=ds_.reduce(lcm),an=md?Lc-k:Lc+k,tk=[];ds_.forEach((x,i)=>{if(i)tk.push(",");tk.push(""+x)});
+ return{q:ds_.join(", ")+(md?" short by "+k:" r "+k),tk,sl:["LCM",md?"LCM − "+k:"LCM + "+k,"check","next ones"],st:[["LCM of "+ds_.join(", ")+" = "+Lc,rg(ds_.length).map(i=>2*i),[[0,""+Lc]]],[md?"Each divisor leaves (divisor − "+k+"), so the number is "+k+" short of a multiple: "+Lc+" − "+k+" = "+an:"Every divisor leaves "+k+", so add it on: "+Lc+" + "+k+" = "+an,[100],[[1,""+an]]],["Check: "+ds_.map(d=>an+" ÷ "+d+" leaves "+an%d).join(", "),[101],[[2,"✓"]]],["The next answers just add the LCM: "+(an+Lc)+", "+(an+2*Lc)+", …",[100,101],[[3,(an+Lc)+", "+(an+2*Lc)]]]]}}},
+{n:"Largest or smallest n-digit multiple",rule:"Use the LCM and trim what's left over",inp:[{l:"Divisors",w:14,t:1},{l:"Digits",w:3},{l:"Want",s:[["0","largest"],["1","smallest"]]}],ex:[["12, 15, 20, 54","4","0"],["15, 25, 40, 75","4","0"],["6, 8, 12","3","1"]],r:()=>{const d=[...new Set(rg(3).map(()=>pick([2,3,4,5,6,8,9,10,12,15,18,20])))];return[d.join(", "),""+R(3,6),""+R(0,1)]},
+ g:v=>{const dv=Ls(v[0],"Each divisor",2,9999,1,5),n=I(v[1],"Digits",1,12),sm=+v[2],Lc=dv.reduce(lcm),tk=[];dv.forEach((x,i)=>{if(i)tk.push(",");tk.push(""+x)});if(Lc>=10**n)fail("The LCM "+Lc+" already has more than "+n+" digits.");
+ const st=[["LCM of "+dv.join(", ")+" = "+Lc,rg(dv.length).map(i=>2*i),[[0,""+Lc]]]];let an;
+ if(!sm){const M=10**n-1,r=M%Lc;an=M-r;st.push([M+" is the largest "+n+"-digit number. "+M+" ÷ "+Lc+" leaves "+r,[100],[[1,""+r]]],["Take that away: "+M+" − "+r+" = "+an,[101],[[2,""+an]]])}
+ else{const m=10**(n-1),r=m%Lc;an=r?m+Lc-r:m;st.push([m+" is the smallest "+n+"-digit number. "+m+" ÷ "+Lc+" leaves "+r,[100],[[1,""+r]]],[r?"Add what is missing: "+m+" + ("+Lc+" − "+r+") = "+an:m+" is already a multiple",[101],[[2,""+an]]])}
+ return{q:(sm?"smallest ":"largest ")+n+"-digit, ÷ "+dv.join(", "),tk,sl:["LCM","left over","answer"],st}}},
+{n:"Bells ring together",rule:"Together again after the LCM",inp:[{l:"Intervals",w:14,t:1},{l:"Unit",s:[["s","seconds"],["m","minutes"]]}],ex:[["6, 8, 12, 18","s"],["2, 4, 6, 8, 10, 12","s"],["10, 15, 20","m"]],r:()=>{const d=[...new Set(rg(3).map(()=>pick([4,5,6,8,9,10,12,15,18,20,24,30])))];if(d.length<2)d.push(d[0]===7?8:7);return[d.join(", "),"s"]},
+ g:v=>{const it=Ls(v[0],"Each interval",1,3600,2,6),u=v[1],Lc=it.reduce(lcm),un=u==="s"?"seconds":"minutes",hr=u==="s"?3600:60,hu=x=>u==="s"?(x>=60?Math.floor(x/60)+" min"+(x%60?" "+x%60+" s":""):x+" s"):(x>=60?Math.floor(x/60)+" h"+(x%60?" "+x%60+" min":""):x+" min"),c=Math.floor(hr/Lc)+1,tk=[];it.forEach((x,i)=>{if(i)tk.push(",");tk.push(""+x)});
+ return{q:it.join(", ")+" "+un,tk,sl:["LCM","together again","times in an hour"],st:[["They ring together again after the LCM of "+it.join(", ")+" = "+Lc+" "+un,rg(it.length).map(i=>2*i),[[0,""+Lc]]],["That is "+hu(Lc),[100],[[1,hu(Lc)]]],["In one hour they ring together "+Math.floor(hr/Lc)+" more times, "+c+" counting the start",[101],[[2,""+c]]]]}}}
+]};
+
+/* ---------- 05 SURDS AND INDICES ---------- */
+const SURD={id:"surds-and-indices",n:"Surds and Indices",h:352,tag:"Laws of powers, simplest surds, the conjugate trick and endless roots.",sig:"√(5 + 2√6) = √3 + √2",
+mem:[
+ {t:"Multiply, divide",f:["a^m × a^n = a^(m+n)","a^m ÷ a^n = a^(m−n)"],n:"Same base only."},
+ {t:"Powers of powers",f:["(a^m)^n = a^(mn)","(ab)^n = a^n b^n"]},
+ {t:"Zero and negative",f:["a^0 = 1","a^(−n) = 1 ÷ a^n"],n:"A minus power flips the number."},
+ {t:"Fraction powers",f:["a^(1/n) = ⁿ√a","a^(m/n) = (ⁿ√a)^m"],n:"Bottom = root, top = power. Take the root first: smaller numbers."},
+ {t:"Equal powers",f:["a^x = a^y ⇒ x = y"],n:"Write both sides with the same base first: 4 = 2², 8 = 2³."},
+ {t:"Surd rules",f:["√a × √b = √(ab)","√(a^2 b) = a√b"],n:"√72 = √(36 × 2) = 6√2"},
+ {t:"Like surds",f:["3√2 + 5√2 = 8√2"],n:"√2 and √3 can't be added. Simplify each surd first."},
+ {t:"Rationalising",f:["1 ÷ (√a + √b) = (√a − √b) ÷ (a − b)"],n:"Multiply by the conjugate: same pair, sign flipped."},
+ {t:"Nested surds",f:["√(a + 2√b) = √x + √y","where x + y = a, xy = b"]},
+ {t:"Endless roots",f:["√(n + √(n + …)) = k, k(k − 1) = n","√(n − √(n − …)) = k, k(k + 1) = n","√(n√(n√…)) = n"]}],
+tricks:[
+{n:"Laws of indices",rule:"× adds powers, ÷ subtracts them",inp:[{l:"Base",w:4},{l:"× power",w:4},{l:"× power",w:4},{l:"÷ power",w:4}],ex:[["2","5","3","4"],["3","4","-2","1"],["5","2","3","7"],["7","3","-3","0"]],r:()=>[""+R(2,7),""+R(-5,8),""+R(-5,8),""+R(-5,8)],
+ g:v=>{const a=I(v[0],"Base",2,20),m=I(v[1],"Power",-30,30),n=I(v[2],"Power",-30,30),p=I(v[3],"Power",-30,30),s=m+n,e=s-p,big=a**Math.abs(e)>1e12,val=e>=0?(big?a+"^"+e:""+a**e):(big?"1 ÷ "+a+"^"+(-e):"1/"+a**-e);
+ return{q:a+"^"+S(m)+" × "+a+"^"+S(n)+" ÷ "+a+"^"+S(p),tk:[a+"^"+S(m),"×",a+"^"+S(n),"÷",a+"^"+S(p)],sl:["× → add","÷ → subtract","value"],st:[["Same base, multiplying, so add the powers: "+S(m)+" + "+S(n)+" = "+S(s),[0,2],[[0,a+"^"+S(s)]]],["Dividing, so subtract the power: "+S(s)+" − "+(p<0?"("+S(p)+")":p)+" = "+S(e),[100,4],[[1,a+"^"+S(e)]]],[e===0?"A power of 0 always gives 1":e<0?"A minus power flips it: "+a+"^"+S(e)+" = 1 ÷ "+a+"^"+(-e)+" = "+val:a+"^"+e+" = "+val,[101],[[2,e===0?"1":val]]]]}}},
+{n:"Fraction powers",rule:"Bottom = root, top = power",inp:[{l:"Base",w:7},{l:"Top",w:3},{l:"Bottom",w:3}],ex:[["8","2","3"],["16","3","4"],["27","-2","3"],["32","3","5"]],r:()=>{const r=R(2,6),q=R(2,3);let p=R(-3,3)||2;return[""+r**q,""+p,""+q]},
+ g:v=>{const a=I(v[0],"Base",2,1000000),p=I(v[1],"Top",-9,9),q=I(v[2],"Bottom",2,6);if(!p)fail("The top can't be 0 (that is just 1).");let r=Math.round(a**(1/q));if((r+1)**q===a)r++;if(r**q!==a)fail(a+" is not a perfect "+ord(q)+" power, so the root isn't whole. Try 8 with bottom 3.");const ap=Math.abs(p),vv=r**ap;if(vv>1e15)fail("That power is too big to show.");
+ const st=[["The bottom "+q+" means the "+ord(q)+" root: "+rt(q,a)+" = "+r+" (because "+r+"^"+q+" = "+a+")",[0],[[0,""+r]]],["The top "+ap+" means a power: "+r+"^"+ap+" = "+vv,[100],[[1,""+vv]]]],sl=["root","power"];if(p<0){st.push(["The minus sign flips it: 1 ÷ "+vv+" = 1/"+vv,[101],[[2,"1/"+vv]]]);sl.push("flip")}
+ return{q:a+"^("+S(p)+"/"+q+")",tk:[a+"^("+S(p)+"/"+q+")"],sl,st}}},
+{n:"Simplest surd",rule:"Take the biggest square out of the root",inp:[{l:"Number under √",w:7}],ex:[["72"],["50"],["180"],["1200"]],r:()=>[""+R(2,12)**2*pick([2,3,5,6,7,10,11])],
+ g:v=>{const n=I(v[0],"Number",2,9999999);let k=Math.floor(Math.sqrt(n));while(n%(k*k))k--;const m=n/(k*k),L=(""+n).length,dI=rg(L).map(i=>i+1),tk=["√",...ds(n)];
+ if(k===1)return{q:"√"+n,tk,sl:["square inside","answer"],st:[["No square bigger than 1 divides "+n,dI,[[0,"none"]]],["So √"+n+" is already in its simplest form",[100],[[1,"√"+n]]]]};
+ if(m===1)return{q:"√"+n,tk,sl:["square","answer"],st:[[n+" is itself a square: "+k+"²",dI,[[0,k+"²"]]],["So √"+n+" = "+k,[100],[[1,""+k]]]]};
+ return{q:"√"+n,tk,sl:["biggest square","split","answer"],st:[["Biggest square that divides "+n+": "+k*k+" ("+k+"²)",dI,[[0,""+k*k]]],["Split: √"+n+" = √"+k*k+" × √"+m,[100],[[1,"√"+k*k+" × √"+m]]],["√"+k*k+" = "+k+" comes out: √"+n+" = "+k+"√"+m,[101],[[2,k+"√"+m]]]]}}},
+{n:"Add like surds",rule:"Simplify each, then add the matching ones",inp:[{l:"Surds",w:22,t:1}],ex:[["√50 + √18 − √8"],["√12 + √27 + √75"],["2√8 + √32 − √18"],["√20 + √45 − √3"]],r:()=>{const m=pick([2,3,5]);return[rg(3).map((_,i)=>(i?pick([" + "," − "]):"")+"√"+R(1,6)**2*m).join("")]},
+ g:v=>{const s=String(v[0]??"").replace(/[−–]/g,"-").replace(/\s+/g,"");if(!s)fail("Type surds like √50 + √18 − √8.");const re=/([+-]?)(?:(\d+)√|√)(\d+)|([+-]?)(\d+)/g;let m,used=0;const T=[];
+ while(m=re.exec(s)){if(m.index!==used)fail("I can't read that. Write it like √50 + √18 − √8.");used=re.lastIndex;if(m[3]!==undefined)T.push({sg:m[1]==="-"?-1:1,c:m[2]?+m[2]:1,x:+m[3],h:m[2]?m[2]+"√"+m[3]:"√"+m[3]});else T.push({sg:m[4]==="-"?-1:1,c:1,x:(+m[5])**2,h:m[5],plain:1})}
+ if(used!==s.length)fail("I can't read that. Write it like √50 + √18 − √8.");if(T.length<2||T.length>5)fail("Give 2 to 5 surds.");if(T.some(t=>t.x>99999||t.c>99||!t.x))fail("Keep the numbers smaller.");
+ const ts=(c,m)=>m===1?S(c):(c===1?"":c===-1?"−":S(c))+"√"+m,tk=[],ix=[],G=new Map(),st=[],sl=[];
+ T.forEach((t,i)=>{if(i||t.sg<0)tk.push(t.sg<0?"−":"+");ix.push(tk.length);tk.push(t.plain?t.h:t.h);let k=Math.floor(Math.sqrt(t.x));while(t.x%(k*k))k--;const mm=t.x/(k*k),cc=t.sg*t.c*k;G.set(mm,(G.get(mm)||0)+cc);
+  st.push([t.plain?t.h+" is a whole number":"Simplify "+t.h+(k>1?": "+(t.c>1?t.c+" × ":"")+"√"+t.x+" = "+(t.c>1?t.c+" × ":"")+k+"√"+mm+" = "+ts(t.c*k,mm):": nothing to take out"),[ix[i]],[[i,ts(cc,mm)]]]);sl.push("term "+(i+1))});
+ const parts=[...G].filter(([,c])=>c!==0);let res="";parts.forEach(([mm,c],i)=>{const a=ts(Math.abs(c),mm);res+=i?(c<0?" − ":" + ")+a:(c<0?"−":"")+a});res=res||"0";
+ st.push([G.size<T.length?"Add the like surds (same number under the root): "+res:"No two match, so it stays: "+res,rg(T.length).map(i=>100+i),[[T.length,res]]]);sl.push("answer");
+ return{q:T.map((t,i)=>(i||t.sg<0?(t.sg<0?" − ":" + "):"")+t.h).join("").trim(),tk,sl,st}}},
+{n:"Rationalise the bottom",rule:"Multiply by the conjugate",inp:[{l:"Top",w:4},{l:"√a",w:4},{l:"Sign",s:[["+","+"],["−","−"]]},{l:"√b",w:4}],ex:[["1","5","+","3"],["2","7","−","5"],["4","3","+","2"],["6","2","+","5"]],r:()=>{const p=[2,3,5,6,7,10,11],a=pick(p);let b=pick(p);if(b===a)b=a===2?3:2;return[""+R(1,6),""+a,pick(["+","−"]),""+b]},
+ g:v=>{const k=I(v[0],"Top",1,999),a=I(v[1],"a",1,9999),sg=v[2]==="−"?-1:1,b=I(v[3],"b",1,9999);if(a===b)fail("Pick two different numbers under the roots.");
+ const cj="√"+a+(sg>0?" − ":" + ")+"√"+b;let D=a-b,num=cj,neg=false;if(D<0){D=-D;if(sg>0)num="√"+b+" − √"+a;else neg=true}const g=gcd(k,D),c=k/g,dn=D/g,an=(neg?"−":"")+(c===1?"":c)+"("+num+")"+(dn===1?"":" ÷ "+dn);
+ return{q:k+" ÷ (√"+a+(sg>0?" + ":" − ")+"√"+b+")",tk:[""+k,"÷","(","√"+a,sg>0?"+":"−","√"+b,")"],sl:["conjugate","bottom","top","answer"],st:[["Multiply top and bottom by the conjugate: the same pair with the sign flipped, "+cj,[3,4,5],[[0,cj]]],["Bottom: (√"+a+")² − (√"+b+")² = "+a+" − "+b+" = "+S(a-b)+". No roots left!",[100],[[1,S(a-b)]]],["Top: "+k+" × ("+cj+")",[0,100],[[2,(k===1?"":k)+"("+cj+")"]]],["Tidy up: "+an,[101,102],[[3,an]]]]}}},
+{n:"Nested surds",rule:"√(a ± 2√b) = √x ± √y, x + y = a, xy = b",inp:[{l:"a",w:4},{l:"Sign",s:[["+","+"],["−","−"]]},{l:"b in 2√b",w:5}],ex:[["5","+","6"],["7","+","10"],["8","−","15"],["4","+","3"]],r:()=>{const x=R(2,12),y=R(1,x-1);return[""+(x+y),pick(["+","−"]),""+x*y]},
+ g:v=>{const a=I(v[0],"a",2,9999),sg=v[1]==="−"?-1:1,b=I(v[2],"b",1,999999),Dd=a*a-4*b,sq=Math.round(Math.sqrt(Math.max(Dd,0)));if(Dd<0||sq*sq!==Dd||(a+sq)%2)fail("No two whole numbers add to "+a+" and multiply to "+b+". Try a = 5, b = 6.");const x=(a+sq)/2,y=(a-sq)/2;if(y<1)fail("One of the numbers would be 0. Try a = 5, b = 6.");
+ const r=t=>{const z=Math.round(Math.sqrt(t));return z*z===t?""+z:"√"+t},an=r(x)+(sg>0?" + ":" − ")+r(y);
+ return{q:"√("+a+(sg>0?" + ":" − ")+"2√"+b+")",tk:["√(",""+a,sg>0?"+":"−","2√"+b,")"],sl:["need","the pair","answer"],st:[["Look for two numbers that add to "+a+" and multiply to "+b,[1,3],[[0,"+ "+a+", × "+b]]],["They are "+x+" and "+y+": "+x+" + "+y+" = "+a+", "+x+" × "+y+" = "+b,[100],[[1,x+" and "+y]]],["So √("+a+(sg>0?" + ":" − ")+"2√"+b+") = "+an+(sg<0?" (bigger one first)":""),[101],[[2,an]]]]}}},
+{n:"Endless roots",rule:"Two numbers in a row that multiply to n",inp:[{l:"Type",s:[["0","√(n + √(n + …))"],["1","√(n − √(n − …))"],["2","√(n√(n√…))"]]},{l:"n",w:6}],ex:[["0","12"],["1","20"],["0","30"],["2","7"]],r:()=>{const t=R(0,2),k=R(2,12);return[""+t,""+(t===0?k*(k-1):t===1?k*(k+1):k)]},
+ g:v=>{const t=+v[0],n=I(v[1],"n",2,9999999),sy=["+","−",""][t];
+ if(t===2)return{q:"√("+n+"√("+n+"√…))",tk:["√(",""+n,"√(",""+n,"√…","))"],sl:["equation","answer"],st:[["Call the whole thing y. Then y = √("+n+" × y), so y² = "+n+"y",[1,3],[[0,"y² = "+n+"y"]]],["Divide both sides by y: y = "+n,[100],[[1,""+n]]]]};
+ const k=t===0?(1+Math.sqrt(1+4*n))/2:(-1+Math.sqrt(1+4*n))/2;if(!Number.isInteger(k))fail("n must be a product of two numbers in a row: "+(t===0?"2, 6, 12, 20, 30, 42, 56, 72, 90…":"6, 12, 20, 30, 42, 56, 72, 90…")+" "+n+" isn't.");
+ const lo=t===0?k-1:k,hi=lo+1;
+ return{q:"√("+n+" "+sy+" √("+n+" "+sy+" …))",tk:["√(",""+n,sy,"√(",""+n,sy,"…","))"],sl:["equation","pair","answer"],st:[["Call the whole thing y. Then y = √("+n+" "+sy+" y), so "+(t===0?"y² − y = "+n+", that is y × (y − 1) = "+n:"y² + y = "+n+", that is y × (y + 1) = "+n),[1,4],[[0,t===0?"y(y − 1) = "+n:"y(y + 1) = "+n]]],["Two numbers in a row that multiply to "+n+": "+lo+" × "+hi,[100],[[1,lo+" × "+hi]]],["Take the "+(t===0?"bigger":"smaller")+" one: "+k,[101],[[2,""+k]]]]}}},
+{n:"Which surd is bigger?",rule:"Match the root orders with the LCM",inp:[{l:"a",w:4},{l:"root",w:3},{l:"b",w:4},{l:"root",w:3}],ex:[["4","3","3","2"],["2","2","3","3"],["5","4","3","3"],["10","2","30","3"]],r:()=>{const m=R(2,4);let n=R(2,4);if(n===m)n=m===2?3:2;return[""+R(2,20),""+m,""+R(2,20),""+n]},
+ g:v=>{const a=I(v[0],"a",2,999),m=I(v[1],"Root",2,6),b=I(v[2],"b",2,999),n=I(v[3],"Root",2,6),Lr=lcm(m,n),A=a**(Lr/m),B=b**(Lr/n);if(A>1e15||B>1e15)fail("Those powers get too big. Use smaller numbers.");const x=rt(m,a),y=rt(n,b);
+ return{q:x+" vs "+y,tk:[x,"vs",y],sl:["LCM","first^"+Lr,"second^"+Lr,"bigger"],st:[["Root orders "+m+" and "+n+". Their LCM is "+Lr+", so raise both to the power "+Lr,[0,2],[[0,""+Lr]]],["("+x+")^"+Lr+" = "+a+"^"+Lr/m+" = "+A,[0],[[1,""+A]]],["("+y+")^"+Lr+" = "+b+"^"+Lr/n+" = "+B,[2],[[2,""+B]]],[A===B?"They are equal":(A>B?x:y)+" is bigger, because "+Math.max(A,B)+" > "+Math.min(A,B),[101,102],[[3,A===B?"equal":(A>B?x:y)]]]]}}},
+{n:"Equations with powers",rule:"Same base ⇒ equal powers",inp:[{l:"Base A",w:4},{l:"p",w:3},{l:"q",w:3},{l:"Base B",w:4},{l:"r",w:3},{l:"s",w:3}],ex:[["4","1","1","8","1","-1"],["9","1","0","27","1","-1"],["2","1","3","8","1","-1"],["25","1","2","125","1","-1"]],r:()=>{const c=pick([2,3,5]),i=R(1,3);let j=R(1,3);if(j===i)j=i===1?2:1;let p=R(1,3),r=R(1,3);if(i*p===j*r)p++;return[""+c**i,""+p,""+R(-4,4),""+c**j,""+r,""+R(-4,4)]},
+ g:v=>{const A=I(v[0],"Base A",2,1000),p=I(v[1],"p",-20,20),q=I(v[2],"q",-20,20),B=I(v[3],"Base B",2,1000),r=I(v[4],"r",-20,20),s=I(v[5],"s",-20,20);let c=0,i=0,j=0;for(let t=2;t<=Math.min(A,B);t++){i=isPow(A,t);j=isPow(B,t);if(i&&j){c=t;break}}
+ if(!c)fail("Both bases must be powers of the same number, like 4 and 8 (both powers of 2).");const den=i*p-j*r;if(!den)fail("The x cancels out, so there's no single answer.");const x=Q(j*s-i*q,den),L1=lin([[i*p,"x"],[i*q,""]]),R1=lin([[j*r,"x"],[j*s,""]]);
+ return{q:A+"^("+lin([[p,"x"],[q,""]])+") = "+B+"^("+lin([[r,"x"],[s,""]])+")",tk:[A+"^("+lin([[p,"x"],[q,""]])+")","=",B+"^("+lin([[r,"x"],[s,""]])+")"],sl:["common base","powers","x"],st:[["Write both bases as powers of "+c+": "+A+" = "+c+"^"+i+", "+B+" = "+c+"^"+j,[0,2],[[0,""+c]]],["A power of a power multiplies: "+c+"^("+L1+") = "+c+"^("+R1+")",[100],[[1,L1+" = "+R1]]],["Same base, so the powers are equal: "+L1+" = "+R1+" → "+lin([[den,"x"]])+" = "+S(j*s-i*q)+" → x = "+qt(x),[101],[[2,"x = "+qt(x)]]]]}}}
+]};
+
+/* ---------- 06 APPROXIMATION ---------- */
+const PF=[[50,1,2],[33.33,1,3],[66.67,2,3],[25,1,4],[75,3,4],[20,1,5],[40,2,5],[60,3,5],[80,4,5],[16.67,1,6],[83.33,5,6],[14.29,1,7],[12.5,1,8],[37.5,3,8],[62.5,5,8],[87.5,7,8],[11.11,1,9],[10,1,10],[30,3,10],[70,7,10],[90,9,10],[9.09,1,11],[8.33,1,12],[6.25,1,16],[5,1,20],[100,1,1]];
+function pctFr(p,N){let best=PF[0];for(const e of PF)if(Math.abs(e[0]-p)<Math.abs(best[0]-p))best=e;let[f,nu,de]=best;if(Math.abs(f-p)>0.6){const q=Q(Math.round(p),100);f=Math.round(p);nu=q.n;de=q.d}
+ let Nf=Math.round(N/de)*de;if(!Nf||Math.abs(Nf-N)>Math.abs(N)*0.012)Nf=fr1(N);return{f,nu,de,Nf,ans:qm(Q(nu,de),decQ(String(Nf)))}}
+const APPROX={id:"approximation",n:"Approximation",h:24,tag:"Friendly numbers, percent fractions and near roots: close enough, fast.",sig:"24.95% of 801 ≈ 200",
+mem:[
+ {t:"Rounding",f:["next digit 5 or more → round up","less than 5 → keep"],n:"47563 to the nearest 1000: next digit 5 → 48000"},
+ {t:"Friendly numbers",f:["49.98 × 20.02 ≈ 50 × 20 = 1000"],n:"Swap each number for a round neighbour, then calculate."},
+ {t:"Percent swap",f:["a% of b = b% of a"],n:"16% of 50 = 50% of 16 = 8"},
+ {t:"Percent as a fraction",f:["25% = 1/4 · 12.5% = 1/8","33⅓% = 1/3 · 16⅔% = 1/6"],n:"Then round the number so the fraction divides it neatly."},
+ {t:"Near roots",f:["√2400 ≈ √2401 = 49"],n:"Find the nearest perfect square or cube."},
+ {t:"Two changes in a row",f:["a + b + ab/100"],n:"+10% then −10% is −1%, not 0."},
+ {t:"Percentage error",f:["side 2% too long ⇒ area 4.04% too big"],n:"A square's area uses the change twice: 2 + 2 + 4/100."},
+ {t:"Read the options",f:["far apart → round boldly","close together → round gently"]}],
+tables:[{t:"Percent ↔ fraction",wide:1,c:[["50%","1/2"],["33⅓%","1/3"],["25%","1/4"],["20%","1/5"],["16⅔%","1/6"],["14.28%","1/7"],["12.5%","1/8"],["11.11%","1/9"],["10%","1/10"],["9.09%","1/11"],["8.33%","1/12"],["6.25%","1/16"],["66⅔%","2/3"],["75%","3/4"],["37.5%","3/8"],["62.5%","5/8"],["87.5%","7/8"],["83⅓%","5/6"]]}],
+tricks:[
+{n:"Rounding",rule:"Look only at the next digit",inp:[{l:"Number",w:11},{l:"Round to",s:[["3","nearest 1000"],["2","nearest 100"],["1","nearest 10"],["0","nearest whole"],["-1","1 decimal place"],["-2","2 decimal places"]]}],ex:[["3684","2"],["47563","3"],["7.8456","-2"],["7.8456","-1"],["1995","1"]],r:()=>[R(100,99999)+(Math.random()<.5?"."+R(1,9999):""),pick(["3","2","1","0","-1","-2"])],
+ g:v=>{const s0=String(v[0]??"").trim();if(!/^\d{1,9}(\.\d{1,6})?$/.test(s0))fail("Type a positive number, like 47563 or 7.8456.");const e=+v[1],[ip,fp0=""]=s0.split("."),fp=fp0.padEnd(6,"0"),all=BigInt(ip+fp),U=10n**BigInt(e+6),d=Number((all/(10n**BigInt(e+5)))%10n);let T=all/U;if(d>=5)T+=1n;const res=T*U;let out;
+ if(e>=0)out=(res/1000000n).toString();else{const dd=-e,x=(res/10n**BigInt(6-dd)).toString().padStart(dd+1,"0");out=x.slice(0,-dd)+"."+x.slice(-dd)}
+ const name={3:"thousands",2:"hundreds",1:"tens",0:"units",[-1]:"first decimal place",[-2]:"second decimal place"}[e],il=ip.length,di=e>=1?il-e:il+1-e,ki=e>=0?il-1-e:il-e,tk=[...s0];
+ return{q:s0+" → "+{3:"1000",2:"100",1:"10",0:"whole",[-1]:"1 d.p.",[-2]:"2 d.p."}[e],tk,sl:["next digit","up or keep","answer"],st:[["Keep up to the "+name+". The deciding digit is the one right after it: "+d,di>=0&&di<tk.length?[di]:[],[[0,""+d]]],[d>=5?d+" is 5 or more, so the kept digit goes up by 1":d+" is less than 5, so the kept digit stays",ki>=0&&ki<tk.length?[ki]:[],[[1,d>=5?"up":"keep"]]],["Everything after it becomes 0 or is dropped: "+s0+" ≈ "+out,[100,101],[[2,out]]]]}}},
+{n:"Friendly numbers",rule:"Round every number to a friendly neighbour, then calculate",inp:[{l:"Calculation",w:28,t:1}],ex:[["49.98 × 20.02"],["7203 ÷ 59.9"],["1998.7 + 503.2 − 299.9"],["24.98 × 15.03 + 299.8 ÷ 9.97"]],r:()=>{const n=x=>(x+(Math.random()-.5)*x*0.006).toFixed(2);return[pick([n(50)+" × "+n(R(2,9)*10),n(R(2,9)*1000)+" ÷ "+n(R(2,9)*10),n(R(10,90)*100)+" + "+n(R(2,9)*100)+" − "+n(R(1,9)*100)])]},
+ g:v=>{const src=String(v[0]??"").trim();if(!src)fail("Type a calculation, like 49.98 × 20.02.");const T=lex(src);chk(T);const ex=reduce(T).val,ch=[];
+ const F=T.map(o=>{if(o.t!=="n")return o;const x=o.v.n/o.v.d,y=fr1(x);if(y!==x)ch.push(o.s+" → "+S(y));return{t:"n",v:decQ(String(y)),s:S(y)}}),fv=reduce(F).val,ap=Math.abs(fv.n/fv.d),xv=ex.n/ex.d,off=xv?Math.abs((fv.n/fv.d-xv)/xv*100):0;
+ return{q:src.replace(/\s+/g," "),tk:show(T,true),sl:["≈ answer","exact","off by"],st:[[ch.length?"Swap each number for a friendly neighbour: "+ch.join(", "):"These are already friendly",[],[],show(F,true)],["Now it's easy: "+show(F,true).join(" ")+" = "+dec(fv),[],[[0,"≈ "+dec(fv)]]],["The exact answer is "+dec(ex),[],[[1,dec(ex)]]],["Off by only "+trim(off)+"%. Close enough to pick the right option",[100,101],[[2,trim(off)+"%"]]]]}}},
+{n:"Percent as a fraction",rule:"Swap the percent for a fraction, then round the number to suit",inp:[{l:"Percent",w:6},{l:"of",w:9}],ex:[["24.95","801"],["33.31","899.8"],["12.4","641"],["66.5","299"]],r:()=>{const e=pick(PF.slice(0,20));return[(e[0]+(Math.random()-.5)*0.2).toFixed(2),""+(R(10,99)*e[2]*R(1,3)+R(-3,3))]},
+ g:v=>{const p=Nm(v[0],"Percent",0.01,1000),N=Nm(v[1],"Number",0.1,1e9),o=pctFr(p,N),fq=Q(o.nu,o.de),exact=p*N/100,ps=String(v[0]).trim(),ns=String(v[1]).trim();
+ return{q:ps+"% of "+ns,tk:[ps+"%","of",ns],sl:["fraction","friendly number","≈ answer","exact"],st:[["Percent as a fraction: "+ps+"% ≈ "+o.f+"% = "+qt(fq),[0],[[0,qt(fq)]]],[ns+" ≈ "+o.Nf+(o.Nf%o.de===0&&o.de>1?", which divides neatly by "+o.de:""),[2],[[1,""+o.Nf]]],[qt(fq)+" of "+o.Nf+" = "+dec(o.ans),[100,101],[[2,"≈ "+dec(o.ans)]]],["Exact: "+trim(exact)+". Very close",[102],[[3,trim(exact)]]]]}}},
+{n:"Swap the percent",rule:"a% of b = b% of a",inp:[{l:"Percent",w:6},{l:"of",w:8}],ex:[["15.98","50.02"],["8.1","24.9"],["36","25"],["7.96","12.5"]],r:()=>[(R(2,40)+Math.random()*0.1).toFixed(2),(pick([10,12.5,20,25,50])+(Math.random()-.5)*0.08).toFixed(2)],
+ g:v=>{const p=Nm(v[0],"Percent",0.01,1000),N=Nm(v[1],"Number",0.01,1000),ps=String(v[0]).trim(),ns=String(v[1]).trim(),o=pctFr(N,p),fq=Q(o.nu,o.de),exact=p*N/100;
+ return{q:ps+"% of "+ns,tk:[ps+"%","of",ns],sl:["swap","fraction","friendly number","≈ answer"],st:[["a% of b = b% of a, so "+ps+"% of "+ns+" = "+ns+"% of "+ps,[0,2],[[0,ns+"% of "+ps]],[ns+"%","of",ps]],[ns+"% ≈ "+o.f+"% = "+qt(fq),[0],[[1,qt(fq)]]],[ps+" ≈ "+o.Nf,[2],[[2,""+o.Nf]]],[qt(fq)+" of "+o.Nf+" = "+dec(o.ans)+" (exact "+trim(exact)+")",[101,102],[[3,"≈ "+dec(o.ans)]]]]}}},
+{n:"Near roots",rule:"Use the nearest perfect square or cube",inp:[{l:"Number",w:9},{l:"Root",s:[["2","√ square root"],["3","∛ cube root"]]}],ex:[["2400","2"],["345","3"],["5000","2"],["2200","3"]],r:()=>{const t=pick([2,3]),k=t===2?R(15,99):R(5,30);return[""+Math.max(2,k**t+R(-k,k)),""+t]},
+ g:v=>{const N=I(v[0],"Number",2,999999999),t=+v[1],k=Math.max(1,Math.round(t===2?Math.sqrt(N):Math.cbrt(N))),kp=k**t,est=k+(N-kp)/(t*k**(t-1)),ex=t===2?Math.sqrt(N):Math.cbrt(N),sym=t===2?"√":"∛",w=t===2?"square":"cube";
+ return{q:sym+N,tk:[sym,...ds(N)],sl:["nearest "+w,"≈ root","finer","exact"],st:[["Nearest perfect "+w+": "+k+(t===2?"²":"³")+" = "+kp,rg((""+N).length).map(i=>i+1),[[0,""+kp]]],["So "+sym+N+" ≈ "+k,[100],[[1,""+k]]],[N===kp?"It is exact":"Finer: "+k+(N>kp?" + ":" − ")+Math.abs(N-kp)+" ÷ "+t*k**(t-1)+" ≈ "+est.toFixed(2),[101],[[2,est.toFixed(2)]]],["Exact: "+ex.toFixed(3),[],[[3,ex.toFixed(3)]]]]}}},
+{n:"Two changes in a row",rule:"a + b + ab/100",inp:[{l:"First change %",w:6},{l:"Second change %",w:6}],ex:[["2","2"],["10","-10"],["20","25"],["-5","-5"]],r:()=>[""+R(-20,30),""+R(-20,30)],
+ g:v=>{const a=Nm(v[0],"First change",-99,1000),b=Nm(v[1],"Second change",-99,1000),s=+(a+b).toFixed(4),c=+(a*b/100).toFixed(4),t=+(s+c).toFixed(4);
+ return{q:S(a)+"% then "+S(b)+"%",tk:[S(a)+"%","then",S(b)+"%"],sl:["a + b","ab ÷ 100","total"],st:[["Add the two changes: "+S(a)+" + "+(b<0?"("+S(b)+")":b)+" = "+S(s),[0,2],[[0,S(s)+"%"]]],["Add their product ÷ 100: "+S(a)+" × "+(b<0?"("+S(b)+")":b)+" ÷ 100 = "+S(c),[0,2],[[1,S(c)+"%"]]],["Total: "+S(s)+(c<0?" − ":" + ")+Math.abs(c)+" = "+S(t)+"%, "+(t>0?"an increase":t<0?"a decrease":"no change"),[100,101],[[2,S(t)+"%"]]]]}}},
+{n:"Share of a total",rule:"Round both, then divide",inp:[{l:"Part",w:8},{l:"Total",w:8}],ex:[["1234","4986"],["397","2010"],["12560","49870"],["148","602"]],r:()=>{const T=R(1000,9999);return[""+R(100,T),""+T]},
+ g:v=>{const P=Nm(v[0],"Part",0.1,1e9),T=Nm(v[1],"Total",0.1,1e9),Tf=fr1(T),Pf=fr1(P),pc=Pf/Tf*100,ex=P/T*100;
+ return{q:P+" of "+T,tk:[""+P,"out of",""+T],sl:["total ≈","part ≈","≈ share","exact"],st:[["Total "+T+" ≈ "+Tf,[2],[[0,""+Tf]]],["Part "+P+" ≈ "+Pf,[0],[[1,""+Pf]]],[Pf+" ÷ "+Tf+" × 100 ≈ "+trim(pc)+"%",[100,101],[[2,"≈ "+trim(Math.round(pc*10)/10)+"%"]]],["Exact: "+trim(ex)+"%",[],[[3,trim(Math.round(ex*100)/100)+"%"]]]]}}}
+]};
+
+/* ---------- 07 LINEAR EQUATIONS ---------- */
+const sides=(a,b,c,d)=>[[[a,"x","a"],[b,"","b"]],[[c,"x","c"],[d,"","d"]]];
+const LIN={id:"linear-equations",n:"Linear Equations",h:80,tag:"Change sides, balance, eliminate: one unknown and two.",sig:"3x + 5 = 20 → x = 5",
+mem:[
+ {t:"Changing sides",f:["+ ↔ −","× ↔ ÷"],n:"A term flips its sign when it crosses the = sign."},
+ {t:"The balance",f:["do the same thing to both sides"],n:"Add, take away, multiply or divide: both sides, every time."},
+ {t:"Order of work",f:["open brackets → x left, numbers right → divide"]},
+ {t:"Fractions",f:["multiply every term by the LCM of the bottoms"],n:"x/2 + x/3 = 10 → 3x + 2x = 60"},
+ {t:"Cross-multiplying",f:["a/b = c/d ⇒ ad = bc"]},
+ {t:"Elimination",f:["make one coefficient equal → add or subtract"],n:"Same signs: subtract. Opposite signs: add."},
+ {t:"Substitution",f:["y = … → put it into the other equation"]},
+ {t:"Swapped numbers",f:["ax + by = c, bx + ay = d","x + y = (c + d) ÷ (a + b)","x − y = (c − d) ÷ (a − b)"]},
+ {t:"How many answers?",f:["a₁/a₂ ≠ b₁/b₂ → exactly one","a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → none","all three equal → endless"]},
+ {t:"Always check",f:["put the answer back in"],n:"Both sides must come out equal."}],
+tricks:[
+{n:"Two steps",rule:"Move the number across, then divide",inp:[{l:"a (x)",w:4},{l:"b",w:5},{l:"= c",w:5}],ex:[["3","5","20"],["6","0","54"],["4","-7","13"],["5","8","-2"]],r:()=>{const x=R(-9,12),a=R(2,9),b=R(-20,20);return[""+a,""+b,""+(a*x+b)]},
+ g:v=>{const a=I(v[0],"a",-99,99),b=I(v[1],"b",-999,999),c=I(v[2],"c",-999,999);if(!a)fail("a can't be 0, or there is no x.");const E=eqTok([[[a,"x","a"],[b,"","b"]],[[c,"","c"]]]),x=Q(c-b,a),st=[],sl=[];
+ if(b){st.push(["Move "+S(b)+" across the = sign: it becomes "+S(-b)+". "+lin([[a,"x"]])+" = "+S(c)+(b>0?" − ":" + ")+Math.abs(b)+" = "+S(c-b),[...E.at.b,...E.at.c],[[0,lin([[a,"x"]])+" = "+S(c-b)]]]);sl.push("move "+S(b))}
+ if(a!==1){st.push([lin([[a,"x"]])+" means "+S(a)+" × x, so divide by "+S(a)+": x = "+S(c-b)+" ÷ "+S(a)+" = "+qt(x),b?[100]:[...E.at.a,...E.at.c],[[sl.length,"x = "+qt(x)]]]);sl.push("÷ "+S(a))}
+ if(!st.length){st.push(["Already solved: x = "+S(c),[0],[[0,"x = "+S(c)]]]);sl.push("x")}
+ st.push(["Check: "+(a===1?"":qtp(Q(a))+" × ")+qtp(x)+(b?(b>0?" + ":" − ")+Math.abs(b):"")+" = "+S(c)+" ✓",[100+sl.length-1],[[sl.length,"✓"]]]);sl.push("check");
+ return{q:lin([[a,"x"],[b,""]])+" = "+S(c),tk:E.tk,sl,st}}},
+{n:"x on both sides",rule:"x terms left, numbers right",inp:[{l:"a (x)",w:4},{l:"b",w:5},{l:"= c (x)",w:4},{l:"d",w:5}],ex:[["7","-4","3","16"],["5","3","2","18"],["2","9","5","-3"]],r:()=>{const x=R(-6,9),a=R(2,9);let c=R(1,9);if(c===a)c++;const b=R(-15,15);return[""+a,""+b,""+c,""+(a*x+b-c*x)]},
+ g:v=>{const a=I(v[0],"a",-99,99),b=I(v[1],"b",-999,999),c=I(v[2],"c",-99,99),d=I(v[3],"d",-999,999);if(a===c)fail("a and c must differ, or the x cancels out.");const E=eqTok(sides(a,b,c,d)),k=a-c,m=d-b,x=Q(m,k),val=(p,q)=>qt(qa(qm(Q(p),x),Q(q)));
+ return{q:lin([[a,"x"],[b,""]])+" = "+lin([[c,"x"],[d,""]]),tk:E.tk,sl:["x terms","numbers","x","check"],st:[[c?"Bring "+lin([[c,"x"]])+" to the left, where it becomes "+lin([[-c,"x"]])+": "+lin([[a,"x"],[-c,"x"]])+" = "+lin([[k,"x"]]):"The x is already only on the left: "+lin([[a,"x"]]),[...E.at.a,...E.at.c],[[0,lin([[k,"x"]])]]],[b?"Move "+S(b)+" to the right, where it becomes "+S(-b)+": "+S(d)+(b>0?" − ":" + ")+Math.abs(b)+" = "+S(m):"The numbers are already only on the right: "+S(d),[...E.at.b,...E.at.d],[[1,S(m)]]],[lin([[k,"x"]])+" = "+S(m)+", so x = "+S(m)+" ÷ "+S(k)+" = "+qt(x),[100,101],[[2,"x = "+qt(x)]]],["Check: left side = "+val(a,b)+", right side = "+val(c,d)+" ✓",[102],[[3,"✓"]]]]}}},
+{n:"Brackets",rule:"Open the brackets first",inp:[{l:"a",w:4},{l:"(x + b)",w:4},{l:"= c",w:4},{l:"(x + d)",w:4}],ex:[["5","-2","3","4"],["4","3","2","7"],["3","-1","5","-5"]],r:()=>{const a=R(2,9);let c=R(1,9);if(c===a)c++;return[""+a,""+R(-9,9),""+c,""+R(-9,9)]},
+ g:v=>{const a=I(v[0],"a",-99,99),b=I(v[1],"b",-999,999),c=I(v[2],"c",-99,99),d=I(v[3],"d",-999,999);if(!a||!c)fail("a and c can't be 0.");if(a===c)fail("a and c must differ, or the x cancels out.");
+ const br=(p,q)=>(p===1?"":p===-1?"−":S(p))+"("+lin([[1,"x"],[q,""]])+")",A=a,B=a*b,C=c,D=c*d,k=A-C,m=D-B,x=Q(m,k);
+ return{q:br(a,b)+" = "+br(c,d),tk:[br(a,b),"=",br(c,d)],sl:["left","right","x terms","numbers","x"],st:[["Open the left bracket: "+S(a)+" × x and "+S(a)+" × "+(b<0?"("+S(b)+")":b)+" → "+lin([[A,"x"],[B,""]]),[0],[[0,lin([[A,"x"],[B,""]])]]],["Open the right bracket: "+lin([[C,"x"],[D,""]]),[2],[[1,lin([[C,"x"],[D,""]])]]],["x terms to the left: "+lin([[A,"x"],[-C,"x"]])+" = "+lin([[k,"x"]]),[100,101],[[2,lin([[k,"x"]])]]],["Numbers to the right: "+lin([[D,""],[-B,""]])+" = "+S(m),[100,101],[[3,S(m)]]],["x = "+S(m)+" ÷ "+S(k)+" = "+qt(x),[102,103],[[4,"x = "+qt(x)]]]]}}},
+{n:"Fractions",rule:"Multiply everything by the LCM of the bottoms",inp:[{l:"x ÷ a",w:3},{l:"Sign",s:[["+","+"],["−","−"]]},{l:"x ÷ b",w:3},{l:"= c",w:5}],ex:[["2","+","3","10"],["3","−","4","2"],["4","+","6","15"]],r:()=>{const a=R(2,6);let b=R(2,6);if(b===a)b++;const L=lcm(a,b),x=L*R(1,6),sg=pick(["+","−"]);return[""+a,sg,""+b,""+(x/a+(sg==="+"?1:-1)*x/b)]},
+ g:v=>{const a=I(v[0],"a",2,99),sg=v[1]==="−"?-1:1,b=I(v[2],"b",2,99),c=I(v[3],"c",-9999,9999),Lc=lcm(a,b),p=Lc/a,q=sg*Lc/b,k=p+q;if(!k)fail("The x terms cancel out. Change a, b or the sign.");const Rr=c*Lc,x=Q(Rr,k);
+ return{q:"x/"+a+(sg>0?" + ":" − ")+"x/"+b+" = "+S(c),tk:["x/"+a,sg>0?"+":"−","x/"+b,"=",S(c)],sl:["LCM","× LCM","combine","x"],st:[["The LCM of the bottoms "+a+" and "+b+" is "+Lc+". Multiply every term by "+Lc,[0,2],[[0,"× "+Lc]]],["x/"+a+" × "+Lc+" = "+lin([[p,"x"]])+", x/"+b+" × "+Lc+" = "+lin([[Math.abs(q),"x"]])+", "+S(c)+" × "+Lc+" = "+S(Rr),[0,2,4],[[1,lin([[p,"x"],[q,"x"]])+" = "+S(Rr)]]],["Combine: "+lin([[k,"x"]])+" = "+S(Rr),[101],[[2,lin([[k,"x"]])+" = "+S(Rr)]]],["Divide: x = "+S(Rr)+" ÷ "+S(k)+" = "+qt(x),[102],[[3,"x = "+qt(x)]]]]}}},
+{n:"Cross-multiplying",rule:"a/b = c/d ⇒ ad = bc",inp:[{l:"(x + a)",w:4},{l:"÷ b",w:4},{l:"(x + c)",w:4},{l:"÷ d",w:4}],ex:[["1","3","5","5"],["3","2","-1","4"],["4","5","1","2"]],r:()=>{const b=R(2,7);let d=R(2,7);if(d===b)d++;return[""+R(-9,9),""+b,""+R(-9,9),""+d]},
+ g:v=>{const a=I(v[0],"a",-999,999),b=I(v[1],"b",1,99),c=I(v[2],"c",-999,999),d=I(v[3],"d",1,99);if(b===d)fail("b and d must differ, or the x cancels out.");const br=q=>"("+lin([[1,"x"],[q,""]])+")",k=d-b,m=b*c-d*a,x=Q(m,k);
+ return{q:br(a)+"/"+b+" = "+br(c)+"/"+d,tk:[br(a),"÷",""+b,"=",br(c),"÷",""+d],sl:["cross","open","gather","x"],st:[["Cross-multiply: each bottom goes up to the other side. "+d+br(a)+" = "+b+br(c),[0,2,4,6],[[0,d+br(a)+" = "+b+br(c)]]],["Open the brackets: "+lin([[d,"x"],[d*a,""]])+" = "+lin([[b,"x"],[b*c,""]]),[100],[[1,lin([[d,"x"],[d*a,""]])+" = "+lin([[b,"x"],[b*c,""]])]]],["x terms left, numbers right: "+lin([[k,"x"]])+" = "+S(m),[101],[[2,lin([[k,"x"]])+" = "+S(m)]]],["x = "+S(m)+" ÷ "+S(k)+" = "+qt(x),[102],[[3,"x = "+qt(x)]]]]}}},
+{n:"Two unknowns: elimination",rule:"Match one coefficient, then add or subtract",inp:[{l:"a₁ (x)",w:4},{l:"b₁ (y)",w:4},{l:"= c₁",w:5},{l:"a₂ (x)",w:4},{l:"b₂ (y)",w:4},{l:"= c₂",w:5}],ex:[["2","3","12","3","2","13"],["5","2","24","3","2","16"],["1","1","10","1","-1","4"],["2","0","8","3","5","22"]],r:()=>{const x=R(-5,9),y=R(-5,9);let a1=R(1,9),b1=R(1,9),a2=R(1,9),b2=R(-9,9)||3;if(a1*b2===a2*b1)a1++;return[a1,b1,a1*x+b1*y,a2,b2,a2*x+b2*y].map(String)},
+ g:v=>{const[a1,b1,c1,a2,b2,c2]=v.map((x,i)=>I(x,["a₁","b₁","c₁","a₂","b₂","c₂"][i],i%3===2?-9999:-99,i%3===2?9999:99)),det=a1*b2-a2*b1;if(!det)fail("These two equations don't meet at one point, so there's no single answer. Try “How many answers?”.");
+ const E1=eqTok([[[a1,"x","a"],[b1,"y","b"]],[[c1,"","c"]]]),E2=eqTok([[[a2,"x","a"],[b2,"y","b"]],[[c2,"","c"]]]),off=E1.tk.length+1,tk=[...E1.tk,"and",...E2.tk],i1=rg(E1.tk.length),i2=rg(E2.tk.length).map(i=>i+off),x=Q(b2*c1-b1*c2,det),y=Q(a1*c2-a2*c1,det),e=(a,b)=>lin([[a,"x"],[b,"y"]]),q=lin([[a1,"x"],[b1,"y"]])+" = "+S(c1)+", "+lin([[a2,"x"],[b2,"y"]])+" = "+S(c2);
+ if(a1&&b1&&a2&&b2){const L=lcm(Math.abs(b1),Math.abs(b2)),m1=L/Math.abs(b1),m2=L/Math.abs(b2),same=(b1>0)===(b2>0),A=same?a1*m1-a2*m2:a1*m1+a2*m2,C=same?c1*m1-c2*m2:c1*m1+c2*m2;
+  return{q,tk,sl:["equation 1","equation 2",same?"subtract":"add","x","y","check"],st:[[m1>1?"Make the y numbers match. Equation 1 × "+m1+": "+e(a1*m1,b1*m1)+" = "+S(c1*m1):"Make the y numbers match. Equation 1 stays: "+e(a1,b1)+" = "+S(c1),i1,[[0,e(a1*m1,b1*m1)+" = "+S(c1*m1)]]],[m2>1?"Equation 2 × "+m2+": "+e(a2*m2,b2*m2)+" = "+S(c2*m2):"Equation 2 stays: "+e(a2,b2)+" = "+S(c2),i2,[[1,e(a2*m2,b2*m2)+" = "+S(c2*m2)]]],[(same?"Same sign on y, so subtract":"Opposite signs on y, so add")+" the equations. The y terms cancel: "+lin([[A,"x"]])+" = "+S(C),[100,101],[[2,lin([[A,"x"]])+" = "+S(C)]]],["Divide: x = "+S(C)+" ÷ "+S(A)+" = "+qt(x),[102],[[3,"x = "+qt(x)]]],["Put x = "+qt(x)+" into equation 1: "+lin([[b1,"y"]])+" = "+S(c1)+" − "+qtp(qm(Q(a1),x))+" → y = "+qt(y),[103,...i1],[[4,"y = "+qt(y)]]],["Check equation 2: "+qtp(Q(a2))+" × "+qtp(x)+" + "+qtp(Q(b2))+" × "+qtp(y)+" = "+S(c2)+" ✓",[103,104,...i2],[[5,"✓"]]]]}}
+ const one=!a1||!b1?[a1,b1,c1,i1,1]:[a2,b2,c2,i2,2],ot=one[4]===1?[a2,b2,c2,i2,2]:[a1,b1,c1,i1,1],[a,b,c,ix,n]=one,v1=a?"x":"y",val1=a?x:y,v2=a?"y":"x",val2=a?y:x;
+ return{q,tk,sl:[v1,v2,"check"],st:[["Equation "+n+" has only "+v1+": "+lin([[a||b,v1]])+" = "+S(c)+" → "+v1+" = "+qt(val1),ix,[[0,v1+" = "+qt(val1)]]],["Put "+v1+" = "+qt(val1)+" into equation "+ot[4]+" → "+v2+" = "+qt(val2),[100,...ot[3]],[[1,v2+" = "+qt(val2)]]],["Check: both equations hold ✓",[100,101],[[2,"✓"]]]]}}},
+{n:"Swapped numbers",rule:"Add the equations, then subtract them",inp:[{l:"a",w:4},{l:"b",w:4},{l:"c",w:5},{l:"d",w:5}],ex:[["23","17","103","97"],["7","3","27","23"],["5","4","23","22"]],r:()=>{const a=R(2,30);let b=R(2,30);if(b===a)b++;const x=R(1,9),y=R(1,9);return[a,b,a*x+b*y,b*x+a*y].map(String)},
+ g:v=>{const a=I(v[0],"a",-99,99),b=I(v[1],"b",-99,99),c=I(v[2],"c",-9999,9999),d=I(v[3],"d",-9999,9999);if(a===b||a===-b)fail("a and b must differ (and not be opposites).");const sp=Q(c+d,a+b),sm=Q(c-d,a-b),x=qd(qa(sp,sm),Q(2)),y=qd(qs(sp,sm),Q(2));
+ const E1=eqTok([[[a,"x"],[b,"y"]],[[c,""]]]),E2=eqTok([[[b,"x"],[a,"y"]],[[d,""]]]),tk=[...E1.tk,"and",...E2.tk];
+ return{q:lin([[a,"x"],[b,"y"]])+" = "+S(c)+", "+lin([[b,"x"],[a,"y"]])+" = "+S(d),tk,sl:["x + y","x − y","x","y"],st:[["Add them: "+(a+b)+"x + "+(a+b)+"y = "+(c+d)+", so x + y = "+(c+d)+" ÷ "+S(a+b)+" = "+qt(sp),rg(tk.length).filter(i=>tk[i]!=="and"),[[0,qt(sp)]]],["Subtract them: "+S(a-b)+"x − "+(a-b<0?"("+S(a-b)+")":a-b)+"y = "+S(c-d)+", so x − y = "+S(c-d)+" ÷ "+S(a-b)+" = "+qt(sm),rg(tk.length).filter(i=>tk[i]!=="and"),[[1,qt(sm)]]],["Add these two: 2x = "+qt(qa(sp,sm))+", so x = "+qt(x),[100,101],[[2,"x = "+qt(x)]]],["Then y = "+qt(sp)+" − "+qtp(x)+" = "+qt(y),[100,102],[[3,"y = "+qt(y)]]]]}}},
+{n:"How many answers?",rule:"Compare the three ratios",inp:[{l:"a₁",w:3},{l:"b₁",w:3},{l:"c₁",w:4},{l:"a₂",w:3},{l:"b₂",w:3},{l:"c₂",w:4}],ex:[["2","3","6","4","6","24"],["2","3","6","4","6","12"],["1","2","3","2","1","4"]],r:()=>{const a=R(1,6),b=R(1,6),c=R(1,12),k=R(2,3),t=R(0,2);return t===0?[a,b,c,a*k,b*k,c*k+1].map(String):t===1?[a,b,c,a*k,b*k,c*k].map(String):[a,b,c,a+1,b*2,c].map(String)},
+ g:v=>{const[a1,b1,c1,a2,b2,c2]=v.map((x,i)=>I(x,["a₁","b₁","c₁","a₂","b₂","c₂"][i],-999,999));if(!a2||!b2||!c2)fail("Keep a₂, b₂ and c₂ non-zero so the ratios make sense.");const r1=Q(a1,a2),r2=Q(b1,b2),r3=Q(c1,c2),eq=(p,q)=>p.n===q.n&&p.d===q.d,one=!eq(r1,r2),none=!one&&!eq(r2,r3);
+ const E1=eqTok([[[a1,"x"],[b1,"y"]],[[c1,""]]]),E2=eqTok([[[a2,"x"],[b2,"y"]],[[c2,""]]]),tk=[...E1.tk,"and",...E2.tk];
+ return{q:lin([[a1,"x"],[b1,"y"]])+" = "+c1+", "+lin([[a2,"x"],[b2,"y"]])+" = "+c2,tk,sl:["a₁/a₂","b₁/b₂","c₁/c₂","answers"],st:[["x numbers: "+a1+"/"+a2+(r1.d!==a2||r1.n!==a1?" = "+qt(r1):""),[],[[0,qt(r1)]]],["y numbers: "+b1+"/"+b2+(r2.d!==b2||r2.n!==b1?" = "+qt(r2):""),[],[[1,qt(r2)]]],["Right sides: "+c1+"/"+c2+(r3.d!==c2||r3.n!==c1?" = "+qt(r3):""),[],[[2,qt(r3)]]],[one?"The first two ratios differ, so the lines cross: exactly one answer":none?"The first two match but the third doesn't: parallel lines, no answer":"All three match: it's the same line twice, endless answers",[100,101,102],[[3,one?"one":none?"none":"endless"]]]]}}},
+{n:"Sum and difference",rule:"Bigger = (sum + difference) ÷ 2",inp:[{l:"Sum",w:6},{l:"Difference",w:6}],ex:[["50","12"],["100","36"],["75","15"]],r:()=>{const b=R(20,99),s=R(1,b-1);return[""+(b+s),""+(b-s)]},
+ g:v=>{const s=I(v[0],"Sum",-99999,99999),d=I(v[1],"Difference",0,99999),B=Q(s+d,2),Sm=Q(s-d,2);
+ return{q:"sum "+s+", difference "+d,tk:["sum",""+s,"difference",""+d],sl:["sum + diff","bigger","smaller"],st:[["x + y = "+s+" and x − y = "+d+". Add the two: 2x = "+s+" + "+d+" = "+(s+d),[1,3],[[0,""+(s+d)]]],["Bigger number x = "+(s+d)+" ÷ 2 = "+qt(B),[100],[[1,qt(B)]]],["Smaller number y = "+s+" − "+qtp(B)+" = "+qt(Sm),[1,101],[[2,qt(Sm)]]]]}}},
+{n:"One is k times the other",rule:"Count the parts: k + 1",inp:[{l:"Father = k × son, k",w:4},{l:"Together",w:6}],ex:[["3","48"],["4","60"],["2","45"]],r:()=>{const s=R(5,20),k=R(2,6);return[""+k,""+s*(k+1)]},
+ g:v=>{const k=I(v[0],"k",2,99),s=I(v[1],"Total",1,999999),p=Q(s,k+1),f=qm(p,Q(k));
+ return{q:k+" times, together "+s,tk:["father =",""+k,"× son, together",""+s],sl:["parts","son","father"],st:[["Son = 1 part, father = "+k+" parts. Together "+(k+1)+" parts",[1],[[0,""+(k+1)]]],["1 part = "+s+" ÷ "+(k+1)+" = "+qt(p)+", so the son is "+qt(p),[3,100],[[1,qt(p)]]],["Father = "+k+" × "+qtp(p)+" = "+qt(f)+". Check: "+qt(p)+" + "+qt(f)+" = "+s+" ✓",[101],[[2,qt(f)]]]]}}}
+]};
+const TOPICS=[SPEED,SIMP,NUMS,HCF,SURD,APPROX,LIN];
+/*GEN-END*/
+
+/* ---------- page ---------- */
+const $=(s,r=document)=>r.querySelector(s),red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NT="[0-9a-z√∛]+(?:\\.[0-9]+)?";
+const FRX=new RegExp("(−?"+NT+")\\/("+NT+")","gi");
+function fmt(s){let h=esc(s);
+ h=h.replace(/\^\(([^)]*)\)/g,(m,a)=>"<sup>"+a.replace(/\//g,"∕")+"</sup>").replace(/\^(−?\w+(?:\.\w+)?)/g,"<sup>$1</sup>");
+ h=h.replace(/~([0-9a-z])/gi,'<span class="ov">$1</span>');
+ h=h.replace(/(−?)(\d+)_(\d+)\/(\d+)/g,'$1$2<span class="fr"><span>$3</span><span>$4</span></span>');
+ h=h.replace(FRX,'<span class="fr"><span>$1</span><span>$2</span></span>');
+ return h}
+const cls=x=>x[0]==="^"?" op pw":/^[+−×÷=,;:…→()\[\]{}²³!.%|√∛\s-]+$/.test(x)||/^√\($/.test(x)?" op":/^[A-Za-z][A-Za-z ×=,]+$/.test(x)&&x.length>1?" op w":"";
+function box(a){let l=1e9,t=1e9,r=-1e9,b=-1e9;a.forEach(e=>{const q=e.getBoundingClientRect();l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom)});return{x:(l+r)/2,y:(t+b)/2}}
+const INTRO="Watch each step, or use ◀ ▶ to go at your own pace.";
+
+class Lab{
+ constructor(host,T){this.T=T;this.k=-1;this.run=true;this.vis=false;this.spd=1;this.pend=null;this.gen=0;this.V=null;
+  host.innerHTML='<div class="tl" role="tablist" aria-label="'+esc(T.n)+' tricks"></div><div class="stage"><div class="sh"><h3 class="tn"></h3><p class="rule"></p></div><form class="inp" autocomplete="off"></form><div class="exs"></div><div class="board"><div class="prob" aria-label="Question"></div><div class="slots"></div></div><p class="cap" aria-live="polite"></p><div class="ctl"><button type="button" class="b pp"></button><button type="button" class="b rp">↺ Replay</button><button type="button" class="b pv" aria-label="Previous step">◀</button><button type="button" class="b nx" aria-label="Next step">▶</button><button type="button" class="b sp" title="Speed">1×</button><div class="dots"></div></div></div>';
+  const q=s=>host.querySelector(s);Object.assign(this,{host,tl:q(".tl"),st:q(".stage"),tn:q(".tn"),rule:q(".rule"),form:q(".inp"),exs:q(".exs"),prob:q(".prob"),slots:q(".slots"),capEl:q(".cap"),dotsEl:q(".dots"),ppB:q(".pp"),spB:q(".sp")});
+  T.tricks.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className="ti";b.setAttribute("role","tab");b.innerHTML="<span>"+pad(i+1)+"</span>"+fmt(t.n);b.onclick=()=>this.pick(i);this.tl.append(b)});
+  q(".rp").onclick=()=>this.replay();this.ppB.onclick=()=>this.toggle();q(".pv").onclick=()=>{this.stop();this.prev()};q(".nx").onclick=()=>{this.stop();this.next()};
+  this.spB.onclick=()=>{const L=[1,1.5,2,.75];this.spd=L[(L.indexOf(this.spd)+1)%L.length];this.spB.textContent=this.spd+"×";this.auto()};
+  this.form.onsubmit=e=>{e.preventDefault();this.trace()};
+  this.form.oninput=e=>{clearTimeout(this.db);this.db=setTimeout(()=>this.trace(),e.target.tagName==="SELECT"?0:700)};
+  host.addEventListener("keydown",e=>{if(e.target.matches("input,select"))return;if(e.key==="ArrowRight"){e.preventDefault();this.stop();this.next()}if(e.key==="ArrowLeft"){e.preventDefault();this.stop();this.prev()}});
+  new IntersectionObserver(es=>es.forEach(en=>{this.vis=en.isIntersecting;if(this.vis)this.auto();else clearTimeout(this.tm)}),{threshold:.3}).observe(this.st);
+  this.pick(0)}
+ pick(i){this.ti=i;const t=this.T.tricks[i];[...this.tl.children].forEach((b,j)=>{b.classList.toggle("sel",j===i);b.setAttribute("aria-selected",j===i)});
+  this.tn.innerHTML=fmt(t.n);this.rule.innerHTML=fmt(t.rule);
+  this.form.innerHTML=t.inp.map((f,j)=>"<label><span>"+esc(f.l)+"</span>"+(f.s?'<select data-j="'+j+'">'+f.s.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+"</option>").join("")+"</select>":'<input data-j="'+j+'" style="width:'+((f.w||6)+3)+'ch" '+(f.t?"":'inputmode="text" ')+'spellcheck="false" aria-label="'+esc(f.l)+'">')+"</label>").join("")+'<button class="go" type="submit">Trace ▸</button>'+(t.r?'<button class="b rnd" type="button">Random</button>':"");
+  const rb=this.form.querySelector(".rnd");if(rb)rb.onclick=()=>this.trace(t.r());
+  this.exs.innerHTML="<span>Examples</span>"+t.ex.map((x,j)=>{let l;try{l=t.g(x).q}catch(e){l=x.join(", ")}return'<button type="button" class="ch" data-j="'+j+'">'+fmt(l)+"</button>"}).join("");
+  this.exs.querySelectorAll(".ch").forEach(b=>b.onclick=()=>this.trace(t.ex[+b.dataset.j]));
+  this.trace(t.ex[0])}
+ vals(){return[...this.form.querySelectorAll("[data-j]")].map(e=>e.value)}
+ set(v){this.form.querySelectorAll("[data-j]").forEach((e,j)=>{e.value=v[j]??""})}
+ trace(v){clearTimeout(this.db);if(v)this.set(v);const t=this.T.tricks[this.ti];let V;
+  try{V=t.g(this.vals());if(!V.tk)V.tk=chars(V.q)}catch(e){clearTimeout(this.tm);this.gen++;this.st.querySelectorAll(".fly").forEach(x=>x.remove());this.V=null;this.prob.innerHTML="";this.slots.innerHTML="";this.dotsEl.innerHTML="";this.cap("⚠ "+e.message,true);this.ui();return}
+  this.V=V;this.reset();this.cap(INTRO);this.run=true;this.ui();this.auto()}
+ reset(){this.gen++;clearTimeout(this.tm);this.pend=null;this.st.querySelectorAll(".fly").forEach(e=>e.remove());this.draw(this.V.tk);this.slots.innerHTML=this.V.sl.map(l=>'<div class="sl"><b></b><i>'+fmt(l)+"</i></div>").join("");this.k=-1;this.dots()}
+ draw(tk){this.prob.innerHTML=tk.map(x=>'<span class="tk'+cls(x)+'"><span>'+fmt(x)+"</span></span>").join("")}
+ cap(t,w){const c=this.capEl;c.classList.toggle("warn",!!w);c.style.opacity=0;clearTimeout(this.ct);this.ct=setTimeout(()=>{c.innerHTML=fmt(t);c.style.opacity=1},red?0:140)}
+ dots(){const n=this.V?this.V.st.length:0;this.dotsEl.innerHTML=rg(n).map(i=>'<button type="button" class="'+(i<=this.k?"d":"")+(i===this.k?" c":"")+'" aria-label="Go to step '+(i+1)+'"></button>').join("");[...this.dotsEl.children].forEach((b,i)=>b.onclick=()=>{this.stop();this.go(i)})}
+ go(n){this.reset();for(let i=0;i<=n;i++)this.apply(i,false);this.k=n;this.dots();this.ui()}
+ prev(){if(!this.V)return;const t=this.k-1;if(t<0){this.reset();this.cap(INTRO);this.ui()}else this.go(t)}
+ finish(p){if(p.done)return;p.done=true;p.els.forEach(e=>e.remove());p.f.forEach(([i,v])=>this.fill(i,v,p.anim));if(p.tk)this.draw(p.tk);if(this.pend===p)this.pend=null}
+ fill(i,v,pop){const s=this.slots.children[i];if(!s)return;s.firstChild.innerHTML="<span>"+fmt(v)+"</span>";s.classList.add("full");if(pop&&!red){s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")}}
+ apply(n,anim){const[c,h,f,tk]=this.V.st[n],T=this.prob.children,Sl=this.slots.children;[...T,...Sl].forEach(e=>e.classList.remove("on"));
+  const src=h.map(x=>x>=100?Sl[x-100]:T[x]).filter(Boolean);src.forEach(e=>e.classList.add("on"));this.cap(c);
+  const p={f,tk,els:[],done:false,anim};
+  if(anim&&!red&&f.length){this.pend=p;let left=f.length;const from=src.length?src:[...T];f.forEach(([i,v])=>{const e=this.fly(from,Sl[i],v,()=>{if(--left===0)this.finish(p)});if(e)p.els.push(e);else if(--left===0)this.finish(p)})}
+  else if(anim&&!red&&tk){this.pend=p;const g=this.gen;setTimeout(()=>{if(g===this.gen)this.finish(p)},500/this.spd)}
+  else this.finish(p)}
+ fly(from,s,v,cb){if(!s)return null;const sr=this.st.getBoundingClientRect(),a=box(from),d=s.firstChild.getBoundingClientRect(),e=document.createElement("span");e.className="fly";e.innerHTML=fmt(v);this.st.append(e);
+  e.style.left=(a.x-sr.left-e.offsetWidth/2)+"px";e.style.top=(a.y-sr.top-e.offsetHeight/2)+"px";const dx=d.left+d.width/2-a.x,dy=d.top+d.height/2-a.y,g=this.gen;
+  const an=e.animate([{transform:"scale(.6)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.22},{transform:"translate("+dx+"px,"+dy+"px) scale(1)",opacity:1}],{duration:950/Math.min(this.spd,1.6),easing:"cubic-bezier(.45,.05,.25,1)",fill:"forwards"});
+  an.onfinish=()=>{e.remove();if(g===this.gen)cb()};return e}
+ next(){if(!this.V)return false;if(this.pend)this.finish(this.pend);if(this.k<this.V.st.length-1){this.k++;this.apply(this.k,true);this.dots();this.ui();return true}return false}
+ wait(){if(this.k<0)return 700/this.spd;const c=this.V.st[this.k][0].length;return Math.min(5200,1700+c*30)/this.spd}
+ auto(){clearTimeout(this.tm);if(!this.run||!this.vis||!this.V)return;if(this.k>=this.V.st.length-1){this.run=false;this.ui();return}this.tm=setTimeout(()=>{this.next();this.auto()},this.wait())}
+ stop(){this.run=false;clearTimeout(this.tm);this.ui()}
+ toggle(){if(!this.V)return;if(!this.run&&this.k>=this.V.st.length-1){this.replay();return}this.run=!this.run;this.ui();if(this.run)this.auto();else clearTimeout(this.tm)}
+ replay(){if(!this.V)return;this.reset();this.cap(INTRO);this.run=true;this.ui();this.auto()}
+ ui(){const end=this.V&&this.k>=this.V.st.length-1;this.ppB.textContent=this.run&&!end?"❚❚ Pause":end?"▶ Play again":"▶ Play"}
+}
+
+/* build */
+const pills=$("#pills"),tiles=$("#topics"),main=$("#main");
+TOPICS.forEach((T,i)=>{
+ pills.insertAdjacentHTML("beforeend",'<a class="ac" style="--h:'+T.h+'" href="#'+T.id+'">'+T.n+"</a>");
+ tiles.insertAdjacentHTML("beforeend",'<a class="tile ac rv" style="--h:'+T.h+'" href="#'+T.id+'"><div class="n">'+pad(i+1)+"</div><h3>"+T.n+"</h3><p>"+T.tricks.length+" live tracers · "+T.mem.length+" key points</p><div class=\"sig\">"+fmt(T.sig)+"</div></a>");
+ const s=document.createElement("section");s.className="topic ac";s.id=T.id;s.style.setProperty("--h",T.h);
+ s.innerHTML='<div class="wrap"><header class="th rv"><span class="tnum">'+pad(i+1)+'</span><div><h2>'+T.n+"</h2><p>"+T.tag+'</p></div><div class="tmeta"><b>'+T.mem.length+"</b> to remember<br><b>"+T.tricks.length+'</b> live tracers</div></header>'+
+  '<h3 class="sub rv">Remember</h3><div class="mem">'+T.mem.map(m=>'<article class="mc rv"><h4>'+fmt(m.t)+"</h4>"+m.f.map(f=>'<p class="mf">'+fmt(f)+"</p>").join("")+(m.n?'<p class="mn">'+fmt(m.n)+"</p>":"")+"</article>").join("")+
+  (T.tables||[]).map(tb=>'<article class="mc tb rv"><h4>'+fmt(tb.t)+'</h4><div class="cells'+(tb.wide?" wide":"")+'">'+tb.c.map(([a,b])=>"<span><i>"+fmt(a)+"</i><b>"+fmt(b)+"</b></span>").join("")+"</div></article>").join("")+"</div>"+
+  '<h3 class="sub rv">Try it live <span>Type your own numbers. Every step is worked out fresh.</span></h3><div class="lab rv"></div></div>';
+ main.append(s);new Lab(s.querySelector(".lab"),T)});
+
+/* reveal + scrollspy */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach((e,i)=>{e.style.transitionDelay=(e.closest(".mem")?(i%4)*60:0)+"ms";io.observe(e)});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pills.querySelectorAll("a").forEach(a=>{const on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);if(on&&a.scrollIntoView&&pills.scrollWidth>pills.clientWidth)pills.scrollTo({left:a.offsetLeft-pills.clientWidth/2+a.offsetWidth/2,behavior:red?"auto":"smooth"})})}}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll(".topic").forEach(s=>spy.observe(s));
+
+/* theme */
+const th=$("#theme"),root=document.documentElement,setTheme=t=>{root.dataset.theme=t;th.textContent=t==="dark"?"Light":"Dark";try{localStorage.setItem("tt-theme",t)}catch(e){}};
+try{const t=localStorage.getItem("tt-theme");if(t)setTheme(t)}catch(e){}
+th.textContent=root.dataset.theme==="light"?"Dark":"Light";
+th.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+
+/* hero showcase */
+const SH=[[0,"85²","Front 8 × next 9 = 72, then attach 25","7225"],[0,"123 × 11","Ends stay, neighbours add: 1 | 1+2 | 2+3 | 3","1353"],[1,"48 ÷ 4 of 3","“of” comes first: 4 of 3 = 12","4"],[2,"7^95","Cycle 7, 9, 3, 1 · 95 ÷ 4 leaves 3","ends in 3"],[3,"HCF 12, LCM 72, one number 24","HCF × LCM = a × b → 864 ÷ 24","36"],[4,"√(5 + 2√6)","Two numbers adding to 5, multiplying to 6","√3 + √2"],[5,"24.95% of 801","25% = 1/4, and 801 ≈ 800","≈ 200"],[6,"3x + 5 = 20","+5 crosses over: 3x = 15","x = 5"]];
+(function(){const box=$("#show"),inn=$("#showIn"),pg=box.querySelector(".pg");pg.innerHTML=SH.map(()=>"<i></i>").join("");let i=0;
+ const put=()=>{const[t,q,w,a]=SH[i],T=TOPICS[t];box.style.setProperty("--h",T.h);inn.querySelector(".lab2").textContent=T.n;inn.querySelector(".q").innerHTML=fmt(q);inn.querySelector(".w").innerHTML=fmt(w);inn.querySelector(".a").innerHTML=fmt(a);[...pg.children].forEach((e,j)=>e.classList.toggle("on",j===i))};
+ put();if(!red)setInterval(()=>{inn.classList.add("out");setTimeout(()=>{i=(i+1)%SH.length;put();inn.classList.remove("out")},450)},3400)})();
+</script>
+</body>
+</html>
